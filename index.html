@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FitNChill</title>
-<meta name="description" content="Free Android app that plans your training week and your meals, at the gym, at home or food only. No account, no ads.">
+<meta name="description" content="Free Android app that plans your training week and your meals, with a creature that hatches and evolves as you keep going. No account, no ads.">
 <meta property="og:title" content="FitNChill">
-<meta property="og:description" content="Your training week and your meals, planned for you. Free, no account, no ads.">
+<meta property="og:description" content="Your training week and your meals, planned for you, and a creature that grows with you. Free, no account, no ads.">
 <meta property="og:image" content="https://fuinha77.github.io/fitnchill-app/img/home.png">
 <meta name="theme-color" content="#b9f24b">
 <link rel="icon" href="img/logo.svg">
@@ -43,6 +43,22 @@ html[lang=en] #en,html[lang=pt-PT] #pt{background:var(--ink);color:var(--lime)}
 .pair .phone{position:absolute;width:min(56%,300px)}
 .pair .phone:first-child{left:2%;top:84px;transform:rotate(-7deg)}.pair .phone:last-child{right:2%;top:12px;transform:rotate(5deg)}
 #workout .pair{height:calc(min(44vw,262px)*2.15 + 110px)}#workout .pair .phone{width:min(50%,262px)}
+.hero{position:relative;height:clamp(440px,50vw,640px)}.hero .phone{position:absolute;right:0;top:12px;width:min(58%,310px);transform:rotate(5deg)}
+.hero .beast{position:absolute;left:-13%;bottom:-3%;width:min(68%,430px);height:auto}
+/* the creatures */
+.den{background:#1d3329;color:#eef3ef}.den .text>p{color:#cfdcd4}
+.kinds{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;margin:32px 0 24px}
+.kinds button{border:0;padding:6px;border-radius:20px;background:#2a473a;cursor:pointer;transition:transform .15s,background .15s}.kinds button:hover{transform:translateY(-4px)}
+.kinds button[aria-pressed=true]{background:var(--lime)}.kinds img{width:100%;height:auto;aspect-ratio:1}
+.raise{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.stage{position:relative;border:0;padding:0;border-radius:36px;background:radial-gradient(circle at 50% 42%,#4a7a66 0,#2a473a 62%);aspect-ratio:1;width:100%;cursor:pointer;overflow:hidden;font-family:inherit}
+.stage img{width:100%;height:100%;display:block}.stage::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.tap{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:#ffcf4a;color:#2a1c00;font-weight:800;font-size:18px;padding:8px 18px;border-radius:99px;white-space:nowrap}
+.stage.evolve .tap{visibility:hidden}.stage.evolve img{animation:glow 1.5s ease-in both}.stage.evolve::after{animation:flash 2.1s both}.stage.born img{animation:born .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes glow{0%{transform:none}10%,30%{transform:rotate(-3deg)}20%,40%{transform:rotate(3deg)}50%{filter:none}60%,100%{filter:brightness(0) invert(1)}70%{transform:scale(.9)}80%{transform:scale(1)}90%{transform:scale(.86)}100%{transform:scale(1.02)}}
+@keyframes flash{0%,55%{opacity:0}71%{opacity:1}100%{opacity:0}}@keyframes born{from{transform:scale(1.2)}}
+.who h3{font-size:30px;font-weight:900}.who p{color:var(--lime);font-weight:700}.opts.small{margin:0;gap:10px;display:grid}.opts.small button{background:#2a473a}.opts.small button[aria-pressed=true]{background:var(--lime)}
+.den li::before{background-color:#2a473a}
 /* moving figures, taken from the app */
 .fig{display:block;aspect-ratio:1;background:url(img/moves.png) 0 calc(var(--r)*100%/13)/2400% 1400%;animation:move 1.5s steps(23) infinite alternate}
 @keyframes move{to{background-position-x:100%}}
@@ -65,7 +81,7 @@ li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;bo
 ol{margin:36px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);counter-reset:n}
 ol li{padding:0;counter-increment:n}ol li::before{content:counter(n);position:static;display:block;background:none;width:auto;height:auto;font:900 64px/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);margin-bottom:12px}
 footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display:grid;gap:12px;width:100%}footer p{max-width:85ch}
-@media(max-width:820px){.two{grid-template-columns:1fr}.top .text{padding-bottom:0}.faq,ol{grid-template-columns:1fr}.flip .phone{order:2}.pair{max-width:520px;width:100%;margin:auto;height:min(118vw,600px)}}
+@media(max-width:820px){.two{grid-template-columns:1fr}.top .text{padding-bottom:0}.faq,ol{grid-template-columns:1fr}.flip .phone{order:2}.pair,.hero{max-width:520px;width:100%;margin:auto;height:min(118vw,600px)}.raise{grid-template-columns:1fr}.kinds{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:980px){.plan,.plan.meals{grid-template-columns:1fr}.day{display:grid;grid-template-columns:76px 1fr;column-gap:16px;padding:12px 16px}.day>*{grid-column:2}.day .fig{grid-column:1;grid-row:1/span 5;align-self:center;margin:0}.day .gap{display:none}.day.rest{padding:14px 16px}.plan.meals .day{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -76,18 +92,38 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
   <div class="two">
     <div class="text">
       <h1><span class="en">Your training and your meals, planned for you</span><span class="pt">O teu treino e as tuas refeições, planeados para ti</span></h1>
-      <p><span class="en">Tell FitNChill your goal, your days and your time. You get a balanced week of workouts and healthy meals with exact amounts.</span><span class="pt">Diz à FitNChill o teu objetivo, os teus dias e o teu tempo. Recebes uma semana equilibrada de treinos e refeições saudáveis com quantidades certas.</span></p>
+      <p><span class="en">Tell FitNChill your goal, your days and your time. You get a balanced week of workouts and healthy meals with exact amounts, and a creature that hatches, evolves and gets stronger every time you follow through.</span><span class="pt">Diz à FitNChill o teu objetivo, os teus dias e o teu tempo. Recebes uma semana equilibrada de treinos e refeições saudáveis com quantidades certas, e uma criatura que nasce, evolui e fica mais forte sempre que cumpres.</span></p>
       <a class="get" href="FitNChill-1.0.7.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Free, version</span><span class="pt">Grátis, versão</span> <span class="version">1.0.7</span>, <span class="size">10 MB</span></small></a>
-      <p style="font-size:16px"><a href="#try"><span class="en">Or try it here first</span><span class="pt">Ou experimenta aqui primeiro</span></a></p>
+      <p style="font-size:16px"><a href="#pets"><span class="en">Or hatch one right here</span><span class="pt">Ou choca um ovo aqui mesmo</span></a></p>
     </div>
-    <div class="pair">
-      <div class="phone"><img class="en" src="img/session.png" width="800" height="1720" alt="A workout in the app, with the weight to use next to each exercise"><img class="pt" src="img/session-pt.png" width="800" height="1720" alt="Um treino na app, com o peso a usar em cada exercício"></div>
-      <div class="phone"><img class="en" src="img/home.png" width="800" height="1720" alt="Home screen with the week, the next workout and today's food"><img class="pt" src="img/home-pt.png" width="800" height="1720" alt="Ecrã inicial com a semana, o próximo treino e a comida de hoje"></div>
+    <div class="hero">
+      <div class="phone"><img class="en" src="img/home.png" width="800" height="1720" alt="Home screen with your creature, the week, the next workout and today's food"><img class="pt" src="img/home-pt.png" width="800" height="1720" alt="Ecrã inicial com a tua criatura, a semana, o próximo treino e a comida de hoje"></div>
+      <img class="beast" src="pets/wolf-4m.svg" width="560" height="560" alt="">
     </div>
   </div>
 </header>
 <div class="strip" aria-hidden="true"><div id="strip"></div></div>
 <main>
+<section class="band den" id="pets"><div class="in">
+  <div class="text"><h2><span class="en">It grows when you do</span><span class="pt">Cresce contigo</span></h2>
+  <p><span class="en">Finished workouts and full days of food give your creature points. When it starts to glow, tap it. Go on, choose an egg.</span><span class="pt">Treinos acabados e dias de comida completos dão pontos à tua criatura. Quando começar a brilhar, toca-lhe. Vá, escolhe um ovo.</span></p></div>
+  <div class="kinds" id="kinds"></div>
+  <div class="raise">
+    <button type="button" class="stage" id="stage"><img id="beast" alt="" width="560" height="560"><span class="tap" id="tap"></span></button>
+    <div class="text">
+      <div class="who" aria-live="polite"><h3 id="name"></h3><p id="what"></p></div>
+      <div class="opts small">
+        <fieldset id="sexes"></fieldset>
+        <fieldset id="outfits"></fieldset>
+      </div>
+      <ul>
+        <li><b><span class="en">Ten creatures, five looks each</span><span class="pt">Dez criaturas, cinco fases cada</span></b><span class="en">From egg to champion. Collect them all if you like: each one keeps its level and its clothes.</span><span class="pt">Do ovo ao campeão. Podes juntá-las todas: cada uma guarda o seu nível e a sua roupa.</span></li>
+        <li><b><span class="en">A wardrobe of 33 things</span><span class="pt">Um roupeiro com 33 peças</span></b><span class="en">Hoodies, tutus, leather jackets, golden armour. You pay with coins from training, never with money.</span><span class="pt">Camisolas, tutus, casacos de cabedal, armaduras douradas. Pagas com moedas ganhas a treinar, nunca com dinheiro.</span></li>
+        <li><b><span class="en">It never punishes you</span><span class="pt">Nunca te castiga</span></b><span class="en">Miss a few days and it gets tired, but it keeps everything it has earned. Rest days cost nothing.</span><span class="pt">Se falhares uns dias fica cansada, mas não perde nada do que ganhou. Os dias de descanso não custam nada.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
 <section class="band ink" id="try"><div class="in">
   <div class="text"><h2><span class="en">Try it: what would your week look like?</span><span class="pt">Experimenta: como seria a tua semana?</span></h2>
   <p><span class="en">Choose where you train and tap your days. The week rearranges itself so your muscles get their rest.</span><span class="pt">Escolhe onde treinas e toca nos teus dias. A semana reorganiza-se para os teus músculos descansarem.</span></p></div>
@@ -121,11 +157,11 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
     </ul></div>
 </div></section>
 <section class="band lime"><div class="in two flip">
-  <div class="phone"><img class="en" src="img/food.png" width="800" height="1720" loading="lazy" alt="Today's meals with the amount of each food, and an ice cream added in between"><img class="pt" src="img/food-pt.png" width="800" height="1720" loading="lazy" alt="Refeições de hoje com a quantidade de cada alimento e um pastel de nata acrescentado"></div>
+  <div class="phone"><img class="en" src="img/food.png" width="800" height="1720" loading="lazy" alt="Today's meals with the amount of each food, and a custard tart added in between"><img class="pt" src="img/food-pt.png" width="800" height="1720" loading="lazy" alt="Refeições de hoje com a quantidade de cada alimento e um pastel de nata acrescentado"></div>
   <div class="text"><h2><span class="en">Meals that follow your training</span><span class="pt">Refeições que acompanham o treino</span></h2>
-    <p><span class="en">One tap suggests your whole day, in grams. Swap any food you don't fancy and the amounts adjust. Even the olive oil in the pan is counted. Leave out meat, fish or both.</span><span class="pt">Um toque sugere o teu dia inteiro, em gramas. Troca o que não te apetece e as quantidades ajustam-se. Até o azeite do refogado entra na conta. Tira a carne, o peixe ou ambos.</span></p>
+    <p><span class="en">One tap suggests your whole day with amounts you can use: 2 eggs, 60 g of oats, 1 banana. Swap a food and the rest adjusts, or ask for another meal. Even the olive oil in the pan is counted. Leave out meat, fish or both.</span><span class="pt">Um toque sugere o teu dia inteiro com quantidades práticas: 2 ovos, 60 g de aveia, 1 banana. Troca um alimento e o resto ajusta-se, ou pede outra refeição. Até o azeite do refogado entra na conta. Tira a carne, o peixe ou ambos.</span></p>
     <h3><span class="en">Ate something else? Add it.</span><span class="pt">Comeste outra coisa? Junta-a.</span></h3>
-    <p><span class="en">Pick pizza, ice cream or type your own, and drag it to its place in the day. The app estimates the calories and makes the meals you have left a little smaller.</span><span class="pt">Escolhe pizza, gelado ou escreve o que foi, e arrasta para o sítio certo do dia. A app estima as calorias e reduz um pouco as refeições que faltam.</span></p>
+    <p><span class="en">Pick pizza, ice cream or type your own, and drag it to its place in the day. The app estimates the calories and makes the meals you have left a little smaller. Lunch out? Take that meal off the list and add what you had.</span><span class="pt">Escolhe pizza, gelado ou escreve o que foi, e arrasta para o sítio certo do dia. A app estima as calorias e reduz um pouco as refeições que faltam. Almoçaste fora? Tira essa refeição da lista e junta o que comeste.</span></p>
     <h3><span class="en">Harder day, more carbs. Rest day, fewer.</span><span class="pt">Dia puxado, mais hidratos. Descanso, menos.</span></h3>
     <p><span class="en">Suggested meals are planned to stay within your calories for the day.</span><span class="pt">As refeições sugeridas são planeadas para não passar as tuas calorias do dia.</span></p>
     <p><span class="en">Want to lose fat? Choose a small, normal or big deficit. The app keeps a safe minimum and says no when eating less is a bad idea.</span><span class="pt">Queres perder gordura? Escolhe um défice pequeno, normal ou grande. A app mantém um mínimo seguro e diz que não quando comer menos é má ideia.</span></p></div>
@@ -144,7 +180,7 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
 <section class="band white"><div class="in">
   <h2><span class="en">Free. So what's the catch?</span><span class="pt">Grátis. Onde está o truque?</span></h2>
   <div class="faq">
-    <div><h3><span class="en">There isn't one</span><span class="pt">Não há truque</span></h3><p><span class="en">FitNChill is a hobby project, not a business. No ads, no paid version, nothing locked.</span><span class="pt">A FitNChill é um projeto pessoal, não um negócio. Sem anúncios, sem versão paga, nada bloqueado.</span></p></div>
+    <div><h3><span class="en">There isn't one</span><span class="pt">Não há truque</span></h3><p><span class="en">FitNChill is a hobby project, not a business. No ads, no paid version, nothing to buy.</span><span class="pt">A FitNChill é um projeto pessoal, não um negócio. Sem anúncios, sem versão paga, nada para comprar.</span></p></div>
     <div><h3><span class="en">Your data stays with you</span><span class="pt">Os teus dados ficam contigo</span></h3><p><span class="en">There is no account, and what you type stays on your phone unless you export it yourself. The app goes online only to look for a new version, and you can turn that off.</span><span class="pt">Não há conta, e o que escreves fica no teu telemóvel, a não ser que o exportes tu. A app só usa a internet para procurar uma nova versão, e podes desligar isso.</span></p></div>
     <div><h3><span class="en">Getting a new phone?</span><span class="pt">Vais mudar de telemóvel?</span></h3><p><span class="en">Export everything to one file, open it on the new phone and carry on where you were.</span><span class="pt">Exporta tudo para um ficheiro, abre-o no telemóvel novo e continua onde estavas.</span></p></div>
     <div><h3><span class="en">Already have your own workouts?</span><span class="pt">Já tens os teus treinos?</span></h3><p><span class="en">Put them in yourself. The app still suggests weights, adds stretches and adapts your meals.</span><span class="pt">Cria-os tu. A app continua a sugerir pesos, junta alongamentos e adapta as refeições.</span></p></div>
@@ -177,7 +213,7 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
   const M = { legs: ["legs", "pernas", 6, 1], chest: ["chest", "peito", 7, 0], back: ["back", "costas", 8, 3], hams: ["hamstrings", "posteriores", 10, 4], shoulders: ["shoulders", "ombros", 9, 5], biceps: ["biceps", "bíceps", 11, 12], core: ["core", "abdominais", 13, 13] };
   // Kinds of session: names, what A, B and C start with, carbs compared with the hardest day.
   const F = { full: ["Full body", "Corpo inteiro", ["legs", "chest", "back"], 94], upper: ["Upper body", "Parte superior", ["chest", "back"], 88], lower: ["Legs & core", "Pernas e abdominais", ["legs", "hams"], 100], push: ["Push", "Empurrar", ["chest", "shoulders"], 86], pull: ["Pull", "Puxar", ["back", "biceps"], 86], easy: ["Easy day", "Dia leve", ["core"], 72] };
-  const MEALS = [[["Breakfast", "Pequeno-almoço"], [["180 g eggs", "180 g ovos"], ["45 g oats", "45 g aveia"], ["150 g kiwi", "150 g kiwi"]]], [["Lunch", "Almoço"], [["150 g chicken", "150 g frango"], ["220 g rice, cooked", "220 g arroz cozido"], ["200 g broccoli", "200 g brócolos"], ["10 g olive oil", "10 g azeite"]]], [["Snack", "Lanche"], [["200 g yogurt", "200 g iogurte"], ["150 g apple", "150 g maçã"], ["15 g walnuts", "15 g nozes"]]], [["Dinner", "Jantar"], [["150 g salmon", "150 g salmão"], ["250 g potatoes", "250 g batata"], ["200 g salad", "200 g salada"], ["10 g olive oil", "10 g azeite"]]]];
+  const MEALS = [[["Breakfast", "Pequeno-almoço"], [["3 eggs", "3 ovos"], ["45 g oats", "45 g aveia"], ["2 kiwis", "2 kiwis"]]], [["Lunch", "Almoço"], [["150 g chicken", "150 g frango"], ["220 g rice, cooked", "220 g arroz cozido"], ["200 g broccoli", "200 g brócolos"], ["10 g olive oil", "10 g azeite"]]], [["Snack", "Lanche"], [["200 g yogurt", "200 g iogurte"], ["1 apple", "1 maçã"], ["15 g walnuts", "15 g nozes"]]], [["Dinner", "Jantar"], [["150 g salmon", "150 g salmão"], ["250 g potatoes", "250 g batata"], ["200 g salad", "200 g salada"], ["10 g olive oil", "10 g azeite"]]]];
   let place = "gym", days = [1, 0, 1, 0, 1, 0, 0];
 
   // The same week pattern the app uses.
@@ -207,6 +243,41 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
   $("days").innerHTML = DAYS.map((d, i) => `<button type="button" value="${i}">${T(...d)}</button>`).join("");
   $("places").onclick = e => { const b = e.target.closest("button"); if (b) { place = b.value; draw(); } };
   $("days").onclick = e => { const b = e.target.closest("button"); if (b) { days[b.value] ^= 1; if (!days.some(Boolean)) days[b.value] = 1; draw(); } };
+  // Hatch, evolve and dress a creature. Every picture comes from the app's own drawings.
+  const PETS = [["panda", "Red panda", "Panda-vermelho", "Chili"], ["bunny", "Bunny", "Coelho", "Mochi"], ["cat", "Cat", "Gato", "Pixel"], ["axolotl", "Axolotl", "Axolote", "Bubu"], ["dragon", "Dragon", "Dragão", "Kiwi"], ["wolf", "Wolf", "Lobo", "Ash"], ["lion", "Lion", "Leão", "Leo"], ["dino", "Dinosaur", "Dinossauro", "Rex"], ["croc", "Crocodile", "Crocodilo", "Snap"], ["dog", "Dog", "Cão", "Biscuit"]];
+  const STAGES = [["Egg", "Ovo"], ["Baby", "Bebé"], ["Little one", "Pequenote", "Pequenota"], ["Youngster", "Jovem"], ["Champion", "Campeão", "Campeã"]];
+  const OUTFITS = [["", "Gym clothes", "Roupa de treino"], ["-cool", "Cool", "Fixe"], ["-sassy", "Sassy", "Atrevido"], ["-fierce", "Badass", "Feroz"]];
+  const calm = matchMedia("(prefers-reduced-motion:reduce)");
+  let pet = 0, age = 0, girl = false, outfit = "", busy = false;
+  const look = (p, a) => `pets/${PETS[p][0]}-${a}${a > 2 ? (girl ? "f" : "m") : ""}${a > 3 ? outfit : ""}.svg`;
+  const chips = (box, list, chosen) => { box.innerHTML = `<div>${list.map(([v, en, pt]) => `<button type="button" value="${v}" aria-pressed="${v === chosen}">${T(en, pt)}</button>`).join("")}</div>`; };
+  function show() {
+    const [, en, pt, name] = PETS[pet], s = STAGES[age];
+    $("beast").src = look(pet, age);
+    $("name").textContent = name;
+    $("what").innerHTML = T(`${en}, ${s[0].toLowerCase()}`, `${pt}, ${(girl && s[2] || s[1]).toLowerCase()}`);
+    $("tap").innerHTML = age === 0 ? T("Tap the egg!", "Toca no ovo!") : age < 4 ? T("Tap to evolve!", "Toca para evoluir!") : T("Start again", "Recomeçar");
+    [...$("kinds").children].forEach((b, i) => b.setAttribute("aria-pressed", i === pet));
+    chips($("sexes"), [["m", "Male", "Macho"], ["f", "Female", "Fêmea"]], girl ? "f" : "m");
+    chips($("outfits"), OUTFITS, outfit);
+    $("outfits").hidden = age < 4;
+  }
+  $("kinds").innerHTML = PETS.map(([id, en, pt], i) => `<button type="button" value="${i}"><img src="pets/${id}-1.svg" width="100" height="100" alt="${en} / ${pt}" loading="lazy"></button>`).join("");
+  $("kinds").onclick = e => { const b = e.target.closest("button"); if (b && !busy) { pet = +b.value; age = 0; outfit = ""; show(); } };
+  $("sexes").onclick = e => { const b = e.target.closest("button"); if (b && !busy) { girl = b.value === "f"; show(); } };
+  $("outfits").onclick = e => { const b = e.target.closest("button"); if (b && !busy) { outfit = b.value; show(); } };
+  $("stage").onclick = () => {
+    if (busy) return;
+    if (age > 3) { age = 0; outfit = ""; return show(); }
+    const next = new Image(); next.src = look(pet, age + 1);
+    if (calm.matches) { age++; return show(); }
+    const c = $("stage").classList;
+    busy = true;
+    c.add("evolve");
+    setTimeout(() => { age++; show(); c.add("born"); }, 1500);
+    setTimeout(() => { c.remove("evolve", "born"); busy = false; }, 2150);
+  };
+  show();
   const figs = [...Array(14).keys()].map(r => `<i class="fig" style="--r:${r}"></i>`).join("");
   $("strip").innerHTML = figs + figs;
   for (const [id, lang] of [["en", "en"], ["pt", "pt-PT"]]) $(id).onclick = () => { document.documentElement.lang = lang };
