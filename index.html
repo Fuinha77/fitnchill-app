@@ -77,7 +77,7 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
     <div class="text">
       <h1><span class="en">Your training and your meals, planned for you</span><span class="pt">O teu treino e as tuas refeições, planeados para ti</span></h1>
       <p><span class="en">Tell FitNChill your goal, your days and your time. You get a balanced week of workouts and healthy meals with exact amounts.</span><span class="pt">Diz à FitNChill o teu objetivo, os teus dias e o teu tempo. Recebes uma semana equilibrada de treinos e refeições saudáveis com quantidades certas.</span></p>
-      <a class="get" href="FitNChill-1.0.5.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Free, version</span><span class="pt">Grátis, versão</span> <span class="version">1.0.5</span>, <span class="size">9 MB</span></small></a>
+      <a class="get" href="FitNChill-1.0.6.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Free, version</span><span class="pt">Grátis, versão</span> <span class="version">1.0.6</span>, <span class="size">9 MB</span></small></a>
       <p style="font-size:16px"><a href="#try"><span class="en">Or try it here first</span><span class="pt">Ou experimenta aqui primeiro</span></a></p>
     </div>
     <div class="pair">
@@ -123,7 +123,7 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
 <section class="band lime"><div class="in two flip">
   <div class="phone"><img class="en" src="img/food.png" width="800" height="1720" loading="lazy" alt="Today's meals with the amount of each food, and an ice cream added in between"><img class="pt" src="img/food-pt.png" width="800" height="1720" loading="lazy" alt="Refeições de hoje com a quantidade de cada alimento e um pastel de nata acrescentado"></div>
   <div class="text"><h2><span class="en">Meals that follow your training</span><span class="pt">Refeições que acompanham o treino</span></h2>
-    <p><span class="en">One tap suggests your whole day, in grams. Swap any food you don't fancy and the amounts adjust. Leave out meat, fish or both.</span><span class="pt">Um toque sugere o teu dia inteiro, em gramas. Troca o que não te apetece e as quantidades ajustam-se. Tira a carne, o peixe ou ambos.</span></p>
+    <p><span class="en">One tap suggests your whole day, in grams. Swap any food you don't fancy and the amounts adjust. Even the olive oil in the pan is counted. Leave out meat, fish or both.</span><span class="pt">Um toque sugere o teu dia inteiro, em gramas. Troca o que não te apetece e as quantidades ajustam-se. Até o azeite do refogado entra na conta. Tira a carne, o peixe ou ambos.</span></p>
     <h3><span class="en">Ate something else? Add it.</span><span class="pt">Comeste outra coisa? Junta-a.</span></h3>
     <p><span class="en">Pick pizza, ice cream or type your own, and drag it to its place in the day. The app estimates the calories and makes the meals you have left a little smaller.</span><span class="pt">Escolhe pizza, gelado ou escreve o que foi, e arrasta para o sítio certo do dia. A app estima as calorias e reduz um pouco as refeições que faltam.</span></p>
     <h3><span class="en">Harder day, more carbs. Rest day, fewer.</span><span class="pt">Dia puxado, mais hidratos. Descanso, menos.</span></h3>
@@ -159,7 +159,7 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
     <li><h3><span class="en">Allow it once</span><span class="pt">Autoriza uma vez</span></h3><p><span class="en">Android asks because the app isn't from the Play Store. Allow your browser to install apps.</span><span class="pt">O Android pergunta porque a app não vem da Play Store. Autoriza o teu navegador a instalar apps.</span></p></li>
     <li><h3><span class="en">Open it and answer a few questions</span><span class="pt">Abre e responde a umas perguntas</span></h3><p><span class="en">Your plan is ready right away. When there's a new version, the app tells you.</span><span class="pt">O teu plano fica logo pronto. Quando houver uma versão nova, a app avisa-te.</span></p></li>
   </ol>
-  <p style="margin-top:44px"><a class="get" href="FitNChill-1.0.5.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Android 8 or newer, 64-bit</span><span class="pt">Android 8 ou mais recente, 64 bits</span></small></a></p>
+  <p style="margin-top:44px"><a class="get" href="FitNChill-1.0.6.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Android 8 or newer, 64-bit</span><span class="pt">Android 8 ou mais recente, 64 bits</span></small></a></p>
 </div></section>
 </main>
 <footer class="band ink"><div class="in">
@@ -177,7 +177,7 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
   const M = { legs: ["legs", "pernas", 6, 1], chest: ["chest", "peito", 7, 0], back: ["back", "costas", 8, 3], hams: ["hamstrings", "posteriores", 10, 4], shoulders: ["shoulders", "ombros", 9, 5], biceps: ["biceps", "bíceps", 11, 12], core: ["core", "abdominais", 13, 13] };
   // Kinds of session: names, what A, B and C start with, carbs compared with the hardest day.
   const F = { full: ["Full body", "Corpo inteiro", ["legs", "chest", "back"], 94], upper: ["Upper body", "Parte superior", ["chest", "back"], 88], lower: ["Legs & core", "Pernas e abdominais", ["legs", "hams"], 100], push: ["Push", "Empurrar", ["chest", "shoulders"], 86], pull: ["Pull", "Puxar", ["back", "biceps"], 86], easy: ["Easy day", "Dia leve", ["core"], 72] };
-  const MEALS = [[["Breakfast", "Pequeno-almoço"], [["180 g eggs", "180 g ovos"], ["45 g oats", "45 g aveia"], ["150 g kiwi", "150 g kiwi"]]], [["Lunch", "Almoço"], [["150 g chicken", "150 g frango"], ["220 g rice, cooked", "220 g arroz cozido"], ["200 g broccoli", "200 g brócolos"], ["10 g olive oil", "10 g azeite"]]], [["Snack", "Lanche"], [["200 g yogurt", "200 g iogurte"], ["150 g apple", "150 g maçã"], ["15 g walnuts", "15 g nozes"]]], [["Dinner", "Jantar"], [["150 g salmon", "150 g salmão"], ["250 g potatoes", "250 g batata"], ["200 g salad", "200 g salada"]]]];
+  const MEALS = [[["Breakfast", "Pequeno-almoço"], [["180 g eggs", "180 g ovos"], ["45 g oats", "45 g aveia"], ["150 g kiwi", "150 g kiwi"]]], [["Lunch", "Almoço"], [["150 g chicken", "150 g frango"], ["220 g rice, cooked", "220 g arroz cozido"], ["200 g broccoli", "200 g brócolos"], ["10 g olive oil", "10 g azeite"]]], [["Snack", "Lanche"], [["200 g yogurt", "200 g iogurte"], ["150 g apple", "150 g maçã"], ["15 g walnuts", "15 g nozes"]]], [["Dinner", "Jantar"], [["150 g salmon", "150 g salmão"], ["250 g potatoes", "250 g batata"], ["200 g salad", "200 g salada"], ["10 g olive oil", "10 g azeite"]]]];
   let place = "gym", days = [1, 0, 1, 0, 1, 0, 0];
 
   // The same week pattern the app uses.
