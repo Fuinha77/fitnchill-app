@@ -1,5 +1,5 @@
 {
-    "version":  "1.2.0",
-    "en":  "Plan your meals for a week or a month, with a shopping list sorted by shop. A simpler food page. Swap an exercise for another one, with 17 new ones for home. Choose which form of your companion you see; its mood now follows your plan.",
-    "pt":  "Planeia as refeições para uma semana ou um mês, com uma lista de compras separada por loja. Uma página de comida mais simples. Troca um exercício por outro, com 17 novos para casa. Escolhe a forma do teu companheiro que queres ver; o humor dele segue agora o teu plano."
+    "version":  "1.2.1",
+    "en":  "The food page has its buttons back above the meals: suggest the meals of today, or say you ate everything. You can remove the meal plan at the bottom of the plan page.",
+    "pt":  "A página da comida volta a ter os botões por cima das refeições: sugerir as refeições de hoje, ou dizer que comeste tudo. Podes tirar o plano de refeições no fundo da página do plano."
 }
