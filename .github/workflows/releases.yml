@@ -1,0 +1,26 @@
+# Makes a release for every version that has notes in releases/ and a tag, with its app file.
+name: Releases
+on:
+  push:
+    branches: [main]
+    paths: ["releases/**", ".github/workflows/releases.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          newest=$(ls releases | sed 's/\.md$//' | sort -V | tail -1)
+          for v in $(ls releases | sed 's/\.md$//' | sort -V); do
+            if gh release view "v$v" > /dev/null 2>&1; then continue; fi
+            git show "v$v:FitNChill-$v.apk" > "FitNChill-$v.apk"
+            latest=false; [ "$v" = "$newest" ] && latest=true
+            gh release create "v$v" "FitNChill-$v.apk" --verify-tag --title "FitNChill $v" --notes-file "releases/$v.md" --latest=$latest
+          done

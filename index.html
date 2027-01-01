@@ -42,6 +42,7 @@ html[lang=en] #en,html[lang=pt-PT] #pt{background:var(--ink);color:var(--lime)}
 .pair{position:relative;height:clamp(430px,50vw,620px)}
 .pair .phone{position:absolute;width:min(56%,300px)}
 .pair .phone:first-child{left:2%;top:84px;transform:rotate(-7deg)}.pair .phone:last-child{right:2%;top:12px;transform:rotate(5deg)}
+#workout .pair{height:calc(min(44vw,262px)*2.15 + 110px)}#workout .pair .phone{width:min(50%,262px)}
 /* moving figures, taken from the app */
 .fig{display:block;aspect-ratio:1;background:url(img/moves.png) 0 calc(var(--r)*100%/13)/2400% 1400%;animation:move 1.5s steps(23) infinite alternate}
 @keyframes move{to{background-position-x:100%}}
@@ -76,11 +77,11 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
     <div class="text">
       <h1><span class="en">Your training and your meals, planned for you</span><span class="pt">O teu treino e as tuas refeições, planeados para ti</span></h1>
       <p><span class="en">Tell FitNChill your goal, your days and your time. You get a balanced week of workouts and healthy meals with exact amounts.</span><span class="pt">Diz à FitNChill o teu objetivo, os teus dias e o teu tempo. Recebes uma semana equilibrada de treinos e refeições saudáveis com quantidades certas.</span></p>
-      <a class="get" href="FitNChill-1.0.4.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Free, version</span><span class="pt">Grátis, versão</span> <span class="version">1.0.4</span>, <span class="size">9 MB</span></small></a>
+      <a class="get" href="FitNChill-1.0.5.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Free, version</span><span class="pt">Grátis, versão</span> <span class="version">1.0.5</span>, <span class="size">9 MB</span></small></a>
       <p style="font-size:16px"><a href="#try"><span class="en">Or try it here first</span><span class="pt">Ou experimenta aqui primeiro</span></a></p>
     </div>
     <div class="pair">
-      <div class="phone"><img src="img/session.png" width="800" height="1720" alt="A workout in the app, with the weight to use next to each exercise"></div>
+      <div class="phone"><img class="en" src="img/session.png" width="800" height="1720" alt="A workout in the app, with the weight to use next to each exercise"><img class="pt" src="img/session-pt.png" width="800" height="1720" alt="Um treino na app, com o peso a usar em cada exercício"></div>
       <div class="phone"><img class="en" src="img/home.png" width="800" height="1720" alt="Home screen with the week, the next workout and today's food"><img class="pt" src="img/home-pt.png" width="800" height="1720" alt="Ecrã inicial com a semana, o próximo treino e a comida de hoje"></div>
     </div>
   </div>
@@ -105,12 +106,26 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
       <li><b><span class="en">No equipment? No problem</span><span class="pt">Sem equipamento? Sem problema</span></b><span class="en">Train with your body weight and a backpack. When a move gets easy, the app shows a harder one.</span><span class="pt">Treina com o peso do corpo e uma mochila. Quando um exercício fica fácil, a app mostra um mais difícil.</span></li>
       <li><b><span class="en">76 exercises that show you how</span><span class="pt">76 exercícios que te mostram como</span></b><span class="en">Each has a moving figure with the main muscle lit up, so you aren't left guessing in front of a machine.</span><span class="pt">Cada um tem uma figura em movimento com o músculo principal realçado, para não ficares a adivinhar em frente a uma máquina.</span></li>
     </ul></div>
-  <div class="phone"><img src="img/at-home.png" width="800" height="1720" loading="lazy" alt="A home workout with push-ups and backpack rows"></div>
+  <div class="phone"><img class="en" src="img/at-home.png" width="800" height="1720" loading="lazy" alt="A home workout with squats, backpack rows and push-ups"><img class="pt" src="img/at-home-pt.png" width="800" height="1720" loading="lazy" alt="Um treino em casa com agachamentos, remada com mochila e flexões"></div>
+</div></section>
+<section class="band ink" id="workout"><div class="in two flip">
+  <div class="pair">
+    <div class="phone"><img class="en" src="img/stretch.png" width="800" height="1720" loading="lazy" alt="Five stretches for the muscles of this workout"><img class="pt" src="img/stretch-pt.png" width="800" height="1720" loading="lazy" alt="Cinco alongamentos para os músculos deste treino"></div>
+    <div class="phone"><img class="en" src="img/session.png" width="800" height="1720" loading="lazy" alt="A workout with the rest timer counting down"><img class="pt" src="img/session-pt.png" width="800" height="1720" loading="lazy" alt="Um treino com o descanso a contar"></div>
+  </div>
+  <div class="text"><h2><span class="en">With you until the last stretch</span><span class="pt">Contigo até ao último alongamento</span></h2>
+    <ul>
+      <li><b><span class="en">Rest without watching the clock</span><span class="pt">Descansa sem olhar para o relógio</span></b><span class="en">Start the timer after a set and your phone vibrates when it's time to go again. Pick 30 seconds, 60 seconds or your own time. One tap turns the vibration off.</span><span class="pt">Começa a contagem depois da série e o telemóvel vibra quando for hora de voltar. Escolhe 30 segundos, 60 segundos ou o teu tempo. Um toque desliga a vibração.</span></li>
+      <li><b><span class="en">Stretches that match your workout</span><span class="pt">Alongamentos à medida do treino</span></b><span class="en">The app picks them from the muscles you trained, also in workouts you make yourself, and counts the seconds for you.</span><span class="pt">A app escolhe-os pelos músculos que treinaste, também nos treinos criados por ti, e conta os segundos.</span></li>
+      <li><b><span class="en">A reminder, if you want one</span><span class="pt">Um lembrete, se quiseres</span></b><span class="en">Only on training days, at the time you choose, and not if you've already trained.</span><span class="pt">Só nos dias de treino, à hora que escolheres, e nunca se já tiveres treinado.</span></li>
+    </ul></div>
 </div></section>
 <section class="band lime"><div class="in two flip">
-  <div class="phone"><img class="en" src="img/food.png" width="800" height="1720" loading="lazy" alt="Today's meals with the amount of each food"><img class="pt" src="img/food-pt.png" width="800" height="1720" loading="lazy" alt="Refeições de hoje com a quantidade de cada alimento"></div>
+  <div class="phone"><img class="en" src="img/food.png" width="800" height="1720" loading="lazy" alt="Today's meals with the amount of each food, and an ice cream added in between"><img class="pt" src="img/food-pt.png" width="800" height="1720" loading="lazy" alt="Refeições de hoje com a quantidade de cada alimento e um pastel de nata acrescentado"></div>
   <div class="text"><h2><span class="en">Meals that follow your training</span><span class="pt">Refeições que acompanham o treino</span></h2>
     <p><span class="en">One tap suggests your whole day, in grams. Swap any food you don't fancy and the amounts adjust. Leave out meat, fish or both.</span><span class="pt">Um toque sugere o teu dia inteiro, em gramas. Troca o que não te apetece e as quantidades ajustam-se. Tira a carne, o peixe ou ambos.</span></p>
+    <h3><span class="en">Ate something else? Add it.</span><span class="pt">Comeste outra coisa? Junta-a.</span></h3>
+    <p><span class="en">Pick pizza, ice cream or type your own, and drag it to its place in the day. The app estimates the calories and makes the meals you have left a little smaller.</span><span class="pt">Escolhe pizza, gelado ou escreve o que foi, e arrasta para o sítio certo do dia. A app estima as calorias e reduz um pouco as refeições que faltam.</span></p>
     <h3><span class="en">Harder day, more carbs. Rest day, fewer.</span><span class="pt">Dia puxado, mais hidratos. Descanso, menos.</span></h3>
     <p><span class="en">Suggested meals are planned to stay within your calories for the day.</span><span class="pt">As refeições sugeridas são planeadas para não passar as tuas calorias do dia.</span></p>
     <p><span class="en">Want to lose fat? Choose a small, normal or big deficit. The app keeps a safe minimum and says no when eating less is a bad idea.</span><span class="pt">Queres perder gordura? Escolhe um défice pequeno, normal ou grande. A app mantém um mínimo seguro e diz que não quando comer menos é má ideia.</span></p></div>
@@ -119,16 +134,20 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
   <div class="text"><h2><span class="en">See that it's working</span><span class="pt">Vê que está a resultar</span></h2>
     <p><span class="en">A calendar of every workout and meal, and graphs of your strength, calories and body weight. On slow weeks, it helps to see how far you've come.</span><span class="pt">Um calendário com todos os treinos e refeições, e gráficos da tua força, calorias e peso. Nas semanas difíceis, ajuda ver o caminho que já fizeste.</span></p>
     <ul>
+      <li><b><span class="en">Hold a bar to look back</span><span class="pt">Mantém o dedo numa barra</span></b><span class="en">See everything you ate that day, or lifted that week. Swipe to go on to the one before or after.</span><span class="pt">Vê tudo o que comeste nesse dia ou levantaste nessa semana. Desliza para ver o anterior ou o seguinte.</span></li>
+      <li><b><span class="en">Weigh yourself when you feel like it</span><span class="pt">Pesa-te quando quiseres</span></b><span class="en">There is a button for it, and nobody nags you.</span><span class="pt">Há um botão para isso e ninguém te chateia.</span></li>
       <li><b><span class="en">Tap to finish an exercise</span><span class="pt">Toca para concluir um exercício</span></b><span class="en">Hold it to change weight, reps or settings.</span><span class="pt">Mantém premido para mudar peso, repetições ou ajustes.</span></li>
       <li><b><span class="en">Ate everything? One tap</span><span class="pt">Comeste tudo? Um toque</span></b><span class="en">No searching through endless food lists.</span><span class="pt">Sem procurar em listas de alimentos sem fim.</span></li>
     </ul></div>
-  <div class="phone"><img class="en" src="img/progress.png" width="800" height="1720" loading="lazy" alt="Calendar and graph of workouts"><img class="pt" src="img/progress-pt.png" width="800" height="1720" loading="lazy" alt="Calendário e gráfico de treinos"></div>
+  <div class="phone"><img class="en" src="img/progress.png" width="800" height="1720" loading="lazy" alt="The four workouts of one week, with the weights and reps of each exercise"><img class="pt" src="img/progress-pt.png" width="800" height="1720" loading="lazy" alt="Os quatro treinos de uma semana, com os pesos e repetições de cada exercício"></div>
 </div></section>
 <section class="band white"><div class="in">
   <h2><span class="en">Free. So what's the catch?</span><span class="pt">Grátis. Onde está o truque?</span></h2>
   <div class="faq">
     <div><h3><span class="en">There isn't one</span><span class="pt">Não há truque</span></h3><p><span class="en">FitNChill is a hobby project, not a business. No ads, no paid version, nothing locked.</span><span class="pt">A FitNChill é um projeto pessoal, não um negócio. Sem anúncios, sem versão paga, nada bloqueado.</span></p></div>
-    <div><h3><span class="en">Your data stays with you</span><span class="pt">Os teus dados ficam contigo</span></h3><p><span class="en">There is no account, and what you type stays on your phone. The app goes online only to look for a new version, and you can turn that off.</span><span class="pt">Não há conta, e o que escreves fica no teu telemóvel. A app só usa a internet para procurar uma nova versão, e podes desligar isso.</span></p></div>
+    <div><h3><span class="en">Your data stays with you</span><span class="pt">Os teus dados ficam contigo</span></h3><p><span class="en">There is no account, and what you type stays on your phone unless you export it yourself. The app goes online only to look for a new version, and you can turn that off.</span><span class="pt">Não há conta, e o que escreves fica no teu telemóvel, a não ser que o exportes tu. A app só usa a internet para procurar uma nova versão, e podes desligar isso.</span></p></div>
+    <div><h3><span class="en">Getting a new phone?</span><span class="pt">Vais mudar de telemóvel?</span></h3><p><span class="en">Export everything to one file, open it on the new phone and carry on where you were.</span><span class="pt">Exporta tudo para um ficheiro, abre-o no telemóvel novo e continua onde estavas.</span></p></div>
+    <div><h3><span class="en">Already have your own workouts?</span><span class="pt">Já tens os teus treinos?</span></h3><p><span class="en">Put them in yourself. The app still suggests weights, adds stretches and adapts your meals.</span><span class="pt">Cria-os tu. A app continua a sugerir pesos, junta alongamentos e adapta as refeições.</span></p></div>
     <div><h3><span class="en">New to training?</span><span class="pt">Estás a começar?</span></h3><p><span class="en">Beginners get simpler exercises, sensible limits and tips for the tricky ones.</span><span class="pt">Quem começa recebe exercícios mais simples, limites sensatos e dicas para os mais difíceis.</span></p></div>
     <div><h3><span class="en">Only want the food?</span><span class="pt">Só queres a alimentação?</span></h3><p><span class="en">Choose food only. The training disappears and your meals stay.</span><span class="pt">Escolhe só alimentação. O treino desaparece e ficam as refeições.</span></p></div>
   </div>
@@ -140,12 +159,13 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
     <li><h3><span class="en">Allow it once</span><span class="pt">Autoriza uma vez</span></h3><p><span class="en">Android asks because the app isn't from the Play Store. Allow your browser to install apps.</span><span class="pt">O Android pergunta porque a app não vem da Play Store. Autoriza o teu navegador a instalar apps.</span></p></li>
     <li><h3><span class="en">Open it and answer a few questions</span><span class="pt">Abre e responde a umas perguntas</span></h3><p><span class="en">Your plan is ready right away. When there's a new version, the app tells you.</span><span class="pt">O teu plano fica logo pronto. Quando houver uma versão nova, a app avisa-te.</span></p></li>
   </ol>
-  <p style="margin-top:44px"><a class="get" href="FitNChill-1.0.4.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Android 8 or newer, 64-bit</span><span class="pt">Android 8 ou mais recente, 64 bits</span></small></a></p>
+  <p style="margin-top:44px"><a class="get" href="FitNChill-1.0.5.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Android 8 or newer, 64-bit</span><span class="pt">Android 8 ou mais recente, 64 bits</span></small></a></p>
 </div></section>
 </main>
 <footer class="band ink"><div class="in">
   <p><span class="en">FitNChill gives estimates for healthy adults, not medical advice. If you are pregnant, injured, have a health condition or have had an eating disorder, talk to a doctor first.</span><span class="pt">A FitNChill dá estimativas para adultos saudáveis, não conselhos médicos. Se estás grávida, tens uma lesão, um problema de saúde ou já tiveste um distúrbio alimentar, fala primeiro com um médico.</span></p>
   <p><span class="en">This page has no cookies or trackers. The screenshots show example data.</span><span class="pt">Esta página não tem cookies nem rastreadores. As imagens mostram dados de exemplo.</span></p>
+  <p><a href="https://github.com/Fuinha77/fitnchill-app/releases"><span class="en">What is new in each version</span><span class="pt">Novidades de cada versão</span></a></p>
   <p><a href="https://slint.dev">Made with Slint</a> &nbsp; <a href="licences.txt"><span class="en">Open-source licences</span><span class="pt">Licenças de código aberto</span></a></p>
 </div></footer>
 <script>
