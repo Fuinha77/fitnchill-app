@@ -47,17 +47,20 @@ html[lang=en] #en,html[lang=pt-PT] #pt{background:var(--ink);color:var(--lime)}
 .hero .beast{position:absolute;left:-13%;bottom:-3%;width:min(68%,430px);height:auto}
 /* the creatures */
 .den{background:#1d3329;color:#eef3ef}.den .text>p{color:#cfdcd4}
-.kinds{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;margin:32px 0 24px}
-.kinds button{border:0;padding:6px;border-radius:20px;background:#2a473a;cursor:pointer;transition:transform .15s,background .15s}.kinds button:hover{transform:translateY(-4px)}
-.kinds button[aria-pressed=true]{background:var(--lime)}.kinds img{width:100%;height:auto;aspect-ratio:1}
+.meet{margin:clamp(40px,6vw,72px) 0 18px;font-size:26px;font-weight:900}
+.kinds{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}.kinds div{padding:6px 6px 12px;border-radius:20px;background:#2a473a;text-align:center;font-weight:700;font-size:15px}.kinds .who{background:#3c6453;color:#9fbdae}
+.kinds img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 .raise{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-.stage{position:relative;border:0;padding:0;border-radius:36px;background:radial-gradient(circle at 50% 42%,#4a7a66 0,#2a473a 62%);aspect-ratio:1;width:100%;cursor:pointer;overflow:hidden;font-family:inherit}
-.stage img{width:100%;height:100%;display:block}.stage::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-.tap{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:#ffcf4a;color:#2a1c00;font-weight:800;font-size:18px;padding:8px 18px;border-radius:99px;white-space:nowrap}
-.stage.evolve .tap{visibility:hidden}.stage.evolve img{animation:glow 1.5s ease-in both}.stage.evolve::after{animation:flash 2.1s both}.stage.born img{animation:born .5s cubic-bezier(.2,1.4,.4,1)}
-@keyframes glow{0%{transform:none}10%,30%{transform:rotate(-3deg)}20%,40%{transform:rotate(3deg)}50%{filter:none}60%,100%{filter:brightness(0) invert(1)}70%{transform:scale(.9)}80%{transform:scale(1)}90%{transform:scale(.86)}100%{transform:scale(1.02)}}
-@keyframes flash{0%,55%{opacity:0}71%{opacity:1}100%{opacity:0}}@keyframes born{from{transform:scale(1.2)}}
-.who h3{font-size:30px;font-weight:900}.who p{color:var(--lime);font-weight:700}.opts.small{margin:0;gap:10px;display:grid}.opts.small button{background:#2a473a}.opts.small button[aria-pressed=true]{background:var(--lime)}
+.stage{position:relative;border:0;padding:0;border-radius:36px;background:#2a473a;color:inherit;aspect-ratio:1;width:100%;cursor:pointer;overflow:hidden;font-family:inherit}
+.stage:not(.done){background:radial-gradient(circle at 50% 58%,#fff6b8 0,#a9c98a 18%,#4a7a5c 42%,#2a473a 66%)}
+.stage>*{position:absolute;display:block}.stage.done{cursor:default}
+.mat{left:12%;width:76%;top:76%;height:15%;border-radius:99px;background:#1d3329;border:3px solid #b9f24b55}
+.shade{left:50%;top:83.5%;width:44%;height:6%;margin:-3% 0 0 -22%;border-radius:50%;background:#0007}
+.body{left:14%;top:16%;width:72%;height:72%;transform-origin:50% 92%;will-change:transform}.body>*{position:absolute;inset:0;width:100%;height:100%}
+#cracks path{fill:none;stroke:#4a3327;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;opacity:0}
+#bits{inset:0;pointer-events:none}#bits i{position:absolute;left:50%;top:84%}
+.tap{top:20px;left:50%;transform:translateX(-50%);background:#ffcf4a;color:#2a1c00;font-weight:800;font-size:18px;padding:8px 18px;border-radius:99px;white-space:nowrap;z-index:1}
+[hidden]{display:none!important}
 .den li::before{background-color:#2a473a}
 /* moving figures, taken from the app */
 .fig{display:block;aspect-ratio:1;background:url(img/moves.png) 0 calc(var(--r)*100%/13)/2400% 1400%;animation:move 1.5s steps(23) infinite alternate}
@@ -81,7 +84,7 @@ li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;bo
 ol{margin:36px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);counter-reset:n}
 ol li{padding:0;counter-increment:n}ol li::before{content:counter(n);position:static;display:block;background:none;width:auto;height:auto;font:900 64px/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);margin-bottom:12px}
 footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display:grid;gap:12px;width:100%}footer p{max-width:85ch}
-@media(max-width:820px){.two{grid-template-columns:1fr}.top .text{padding-bottom:0}.faq,ol{grid-template-columns:1fr}.flip .phone{order:2}.pair,.hero{max-width:520px;width:100%;margin:auto;height:min(118vw,600px)}.raise{grid-template-columns:1fr}.kinds{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:820px){.two{grid-template-columns:1fr}.top .text{padding-bottom:0}.faq,ol{grid-template-columns:1fr}.flip .phone{order:2}.pair,.hero{max-width:520px;width:100%;margin:auto;height:min(118vw,600px)}.raise{grid-template-columns:1fr}.kinds{grid-template-columns:repeat(3,minmax(0,1fr))}.kinds div:last-child{grid-column:2}}
 @media(max-width:980px){.plan,.plan.meals{grid-template-columns:1fr}.day{display:grid;grid-template-columns:76px 1fr;column-gap:16px;padding:12px 16px}.day>*{grid-column:2}.day .fig{grid-column:1;grid-row:1/span 5;align-self:center;margin:0}.day .gap{display:none}.day.rest{padding:14px 16px}.plan.meals .day{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -93,36 +96,36 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
     <div class="text">
       <h1><span class="en">Your training and your meals, planned for you</span><span class="pt">O teu treino e as tuas refeições, planeados para ti</span></h1>
       <p><span class="en">Tell FitNChill your goal, your days and your time. You get a balanced week of workouts and healthy meals with exact amounts, and a creature that hatches, evolves and gets stronger every time you follow through.</span><span class="pt">Diz à FitNChill o teu objetivo, os teus dias e o teu tempo. Recebes uma semana equilibrada de treinos e refeições saudáveis com quantidades certas, e uma criatura que nasce, evolui e fica mais forte sempre que cumpres.</span></p>
-      <a class="get" href="FitNChill-1.0.7.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Free, version</span><span class="pt">Grátis, versão</span> <span class="version">1.0.7</span>, <span class="size">10 MB</span></small></a>
-      <p style="font-size:16px"><a href="#pets"><span class="en">Or hatch one right here</span><span class="pt">Ou choca um ovo aqui mesmo</span></a></p>
+      <a class="get" href="FitNChill-1.0.8.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Free, version</span><span class="pt">Grátis, versão</span> <span class="version">1.0.8</span>, <span class="size">10 MB</span></small></a>
+      <p style="font-size:16px"><a href="#pets"><span class="en">Or hatch the first one right here</span><span class="pt">Ou choca já aqui o primeiro</span></a></p>
     </div>
     <div class="hero">
       <div class="phone"><img class="en" src="img/home.png" width="800" height="1720" alt="Home screen with your creature, the week, the next workout and today's food"><img class="pt" src="img/home-pt.png" width="800" height="1720" alt="Ecrã inicial com a tua criatura, a semana, o próximo treino e a comida de hoje"></div>
-      <img class="beast" src="pets/wolf-4m.svg" width="560" height="560" alt="">
+      <img class="beast" src="pets/panda-1.svg" width="560" height="560" alt="">
     </div>
   </div>
 </header>
 <div class="strip" aria-hidden="true"><div id="strip"></div></div>
 <main>
 <section class="band den" id="pets"><div class="in">
-  <div class="text"><h2><span class="en">It grows when you do</span><span class="pt">Cresce contigo</span></h2>
-  <p><span class="en">Finished workouts and full days of food give your creature points. When it starts to glow, tap it. Go on, choose an egg.</span><span class="pt">Treinos acabados e dias de comida completos dão pontos à tua criatura. Quando começar a brilhar, toca-lhe. Vá, escolhe um ovo.</span></p></div>
-  <div class="kinds" id="kinds"></div>
   <div class="raise">
-    <button type="button" class="stage" id="stage"><img id="beast" alt="" width="560" height="560"><span class="tap" id="tap"></span></button>
+    <button type="button" class="stage" id="stage" aria-label="Evolve / Evoluir">
+      <i class="mat"></i><i class="shade" id="shade"></i><span id="bits"></span>
+      <span class="body" id="body"><img id="beast" src="pets/panda-0.svg" alt="" width="560" height="560"><svg id="cracks" viewBox="0 0 400 400" aria-hidden="true"><path d="M150 130 168 156 156 178 178 204"/><path d="M262 150 240 176 254 202 232 226 244 248"/><path d="M110 236 138 250 150 232 176 256 200 238 224 262 250 244 290 258"/></svg></span>
+      <span class="tap" id="tap"><span class="en">Evolve!</span><span class="pt">Evoluir!</span></span>
+    </button>
     <div class="text">
-      <div class="who" aria-live="polite"><h3 id="name"></h3><p id="what"></p></div>
-      <div class="opts small">
-        <fieldset id="sexes"></fieldset>
-        <fieldset id="outfits"></fieldset>
-      </div>
+      <h2><span class="en">It grows when you do</span><span class="pt">Cresce contigo</span></h2>
+      <p id="before"><span class="en">Finished workouts and full days of food give your creature points. When it glows, tap it and it evolves.</span><span class="pt">Treinos acabados e dias de comida completos dão pontos à tua criatura. Quando brilhar, toca-lhe e ela evolui.</span></p>
+      <p id="after" hidden aria-live="polite"><span class="en"><b>Chili has hatched!</b> Finished workouts and full days of food give it points to keep evolving.</span><span class="pt"><b>O Chili nasceu!</b> Treinos acabados e dias de comida completos dão-lhe pontos para continuar a evoluir.</span></p>
       <ul>
-        <li><b><span class="en">Ten creatures, five looks each</span><span class="pt">Dez criaturas, cinco fases cada</span></b><span class="en">From egg to champion. Collect them all if you like: each one keeps its level and its clothes.</span><span class="pt">Do ovo ao campeão. Podes juntá-las todas: cada uma guarda o seu nível e a sua roupa.</span></li>
-        <li><b><span class="en">A wardrobe of 33 things</span><span class="pt">Um roupeiro com 33 peças</span></b><span class="en">Hoodies, tutus, leather jackets, golden armour. You pay with coins from training, never with money.</span><span class="pt">Camisolas, tutus, casacos de cabedal, armaduras douradas. Pagas com moedas ganhas a treinar, nunca com dinheiro.</span></li>
+        <li><b><span class="en">A wardrobe to fill</span><span class="pt">Um roupeiro para encher</span></b><span class="en">You pay with coins from training, never with money. The best pieces wait at the higher levels.</span><span class="pt">Pagas com moedas ganhas a treinar, nunca com dinheiro. As melhores peças esperam nos níveis mais altos.</span></li>
         <li><b><span class="en">It never punishes you</span><span class="pt">Nunca te castiga</span></b><span class="en">Miss a few days and it gets tired, but it keeps everything it has earned. Rest days cost nothing.</span><span class="pt">Se falhares uns dias fica cansada, mas não perde nada do que ganhou. Os dias de descanso não custam nada.</span></li>
       </ul>
     </div>
   </div>
+  <h3 class="meet"><span class="en">Ten creatures to choose from</span><span class="pt">Dez criaturas à escolha</span></h3>
+  <div class="kinds" id="kinds"></div>
 </div></section>
 <section class="band ink" id="try"><div class="in">
   <div class="text"><h2><span class="en">Try it: what would your week look like?</span><span class="pt">Experimenta: como seria a tua semana?</span></h2>
@@ -195,7 +198,7 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
     <li><h3><span class="en">Allow it once</span><span class="pt">Autoriza uma vez</span></h3><p><span class="en">Android asks because the app isn't from the Play Store. Allow your browser to install apps.</span><span class="pt">O Android pergunta porque a app não vem da Play Store. Autoriza o teu navegador a instalar apps.</span></p></li>
     <li><h3><span class="en">Open it and answer a few questions</span><span class="pt">Abre e responde a umas perguntas</span></h3><p><span class="en">Your plan is ready right away. When there's a new version, the app tells you.</span><span class="pt">O teu plano fica logo pronto. Quando houver uma versão nova, a app avisa-te.</span></p></li>
   </ol>
-  <p style="margin-top:44px"><a class="get" href="FitNChill-1.0.7.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Android 8 or newer, 64-bit</span><span class="pt">Android 8 ou mais recente, 64 bits</span></small></a></p>
+  <p style="margin-top:44px"><a class="get" href="FitNChill-1.0.8.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Android 8 or newer, 64-bit</span><span class="pt">Android 8 ou mais recente, 64 bits</span></small></a></p>
 </div></section>
 </main>
 <footer class="band ink"><div class="in">
@@ -243,41 +246,76 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
   $("days").innerHTML = DAYS.map((d, i) => `<button type="button" value="${i}">${T(...d)}</button>`).join("");
   $("places").onclick = e => { const b = e.target.closest("button"); if (b) { place = b.value; draw(); } };
   $("days").onclick = e => { const b = e.target.closest("button"); if (b) { days[b.value] ^= 1; if (!days.some(Boolean)) days[b.value] = 1; draw(); } };
-  // Hatch, evolve and dress a creature. Every picture comes from the app's own drawings.
-  const PETS = [["panda", "Red panda", "Panda-vermelho", "Chili"], ["bunny", "Bunny", "Coelho", "Mochi"], ["cat", "Cat", "Gato", "Pixel"], ["axolotl", "Axolotl", "Axolote", "Bubu"], ["dragon", "Dragon", "Dragão", "Kiwi"], ["wolf", "Wolf", "Lobo", "Ash"], ["lion", "Lion", "Leão", "Leo"], ["dino", "Dinosaur", "Dinossauro", "Rex"], ["croc", "Crocodile", "Crocodilo", "Snap"], ["dog", "Dog", "Cão", "Biscuit"]];
-  const STAGES = [["Egg", "Ovo"], ["Baby", "Bebé"], ["Little one", "Pequenote", "Pequenota"], ["Youngster", "Jovem"], ["Champion", "Campeão", "Campeã"]];
-  const OUTFITS = [["", "Gym clothes", "Roupa de treino"], ["-cool", "Cool", "Fixe"], ["-sassy", "Sassy", "Atrevido"], ["-fierce", "Badass", "Feroz"]];
-  const calm = matchMedia("(prefers-reduced-motion:reduce)");
-  let pet = 0, age = 0, girl = false, outfit = "", busy = false;
-  const look = (p, a) => `pets/${PETS[p][0]}-${a}${a > 2 ? (girl ? "f" : "m") : ""}${a > 3 ? outfit : ""}.svg`;
-  const chips = (box, list, chosen) => { box.innerHTML = `<div>${list.map(([v, en, pt]) => `<button type="button" value="${v}" aria-pressed="${v === chosen}">${T(en, pt)}</button>`).join("")}</div>`; };
-  function show() {
-    const [, en, pt, name] = PETS[pet], s = STAGES[age];
-    $("beast").src = look(pet, age);
-    $("name").textContent = name;
-    $("what").innerHTML = T(`${en}, ${s[0].toLowerCase()}`, `${pt}, ${(girl && s[2] || s[1]).toLowerCase()}`);
-    $("tap").innerHTML = age === 0 ? T("Tap the egg!", "Toca no ovo!") : age < 4 ? T("Tap to evolve!", "Toca para evoluir!") : T("Start again", "Recomeçar");
-    [...$("kinds").children].forEach((b, i) => b.setAttribute("aria-pressed", i === pet));
-    chips($("sexes"), [["m", "Male", "Macho"], ["f", "Female", "Fêmea"]], girl ? "f" : "m");
-    chips($("outfits"), OUTFITS, outfit);
-    $("outfits").hidden = age < 4;
+  // One egg to hatch. Who the others are, people find out in the app.
+  $("kinds").innerHTML = [["panda", "Red panda", "Panda-vermelho"], ["bunny", "Bunny", "Coelho"], ["cat", "Cat", "Gato"]].map(([id, en, pt]) => `<div><img src="pets/${id}-1.svg" width="100" height="100" alt="" loading="lazy">${T(en, pt)}</div>`).join("")
+    + [1, 2, 3, 4, 5, 6, 7].map(i => `<div class="who"><img src="pets/secret-${i}.png" width="100" height="100" alt="" loading="lazy">?</div>`).join("");
+  // Three squats, each one stronger, a leap out of sight, and the landing: the same as in the app.
+  const stage = $("stage"), body = $("body"), cracks = [...$("cracks").children], clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), turn = v => Math.sin(v * 2 * Math.PI);
+  const baby = new Image(); baby.src = "pets/panda-1.svg";
+  let begun = false, grown = false;
+  function bits() {
+    let html = "";
+    for (let i = 0; i < 10; i++) html += `<i style="width:${6 + 1.6 * (i % 4)}%;aspect-ratio:1;border-radius:50%;background:#d9e6dc"></i>`;
+    for (let i = 0; i < 26; i++) html += `<i style="width:${i % 3 ? 11 : 7}px;height:${i % 3 ? 9 : 14}px;border-radius:2px;background:${["#ffcf4a", "#b9f24b", "#ff7fb0", "#6fc8ff"][i % 4]}"></i>`;
+    $("bits").innerHTML = html;
   }
-  $("kinds").innerHTML = PETS.map(([id, en, pt], i) => `<button type="button" value="${i}"><img src="pets/${id}-1.svg" width="100" height="100" alt="${en} / ${pt}" loading="lazy"></button>`).join("");
-  $("kinds").onclick = e => { const b = e.target.closest("button"); if (b && !busy) { pet = +b.value; age = 0; outfit = ""; show(); } };
-  $("sexes").onclick = e => { const b = e.target.closest("button"); if (b && !busy) { girl = b.value === "f"; show(); } };
-  $("outfits").onclick = e => { const b = e.target.closest("button"); if (b && !busy) { outfit = b.value; show(); } };
-  $("stage").onclick = () => {
-    if (busy) return;
-    if (age > 3) { age = 0; outfit = ""; return show(); }
-    const next = new Image(); next.src = look(pet, age + 1);
-    if (calm.matches) { age++; return show(); }
-    const c = $("stage").classList;
-    busy = true;
-    c.add("evolve");
-    setTimeout(() => { age++; show(); c.add("born"); }, 1500);
-    setTimeout(() => { c.remove("evolve", "born"); busy = false; }, 2150);
+  function hatched() {
+    grown = true;
+    $("beast").src = baby.src;
+    $("cracks").style.display = "none";
+    $("before").hidden = true;
+    $("after").hidden = false;
+  }
+  function frame(t) {
+    const w = stage.clientWidth, reps = clamp((t - .2) / .75, 0, 3), rep = Math.min(Math.floor(reps), 2), part = reps >= 3 ? 1 : reps % 1;
+    const down = part < .5 ? turn(part) : 0, hop = part >= .5 ? turn(part - .5) : 0, crouch = clamp((t - 2.45) / .45), leap = clamp((t - 2.9) / .3), fall = clamp((t - 3.85) / .25);
+    const since = Math.max(t - 4.1, 0), landed = t >= 4.1, thud = landed ? clamp(1 - since / .8) ** 2 : 0;
+    cracks.forEach((c, i) => c.style.opacity = +(reps > i + .5));
+    let x = 0, y = 0, sx = 1, sy = 1, near = 1 - .3 * hop;
+    if (fall > 0) {
+      if (!grown) hatched();
+      y = -(1 - fall) * w * 1.1;
+      [sx, sy] = landed ? [1 + .26 * thud * Math.cos(since * 5 * Math.PI), 1 - .34 * thud * Math.cos(since * 5 * Math.PI)] : [.9, 1.12];
+    } else {
+      const size = 1 + .04 * Math.floor(reps), low = leap > 0 ? 1 : crouch;
+      if (crouch > 0 && leap === 0) x = 4 * crouch * turn(t * 10);
+      y = -hop * w * (.05 + .035 * rep) - leap * leap * w * 1.3;
+      sx = size * (1 + .12 * down + .16 * (leap > 0 ? -1 : low));
+      sy = size * (1 - .2 * down + .06 * hop - .3 * (leap > 0 ? -.6 : low));
+    }
+    if (leap > 0 && !landed) near = Math.max(1 - leap, t > 3.3 ? clamp((t - 3.3) / .8, .1) : 0);
+    body.style.transform = `translate(${x}px,${y}px) scale(${sx},${sy})`;
+    $("shade").style.transform = `scale(${near})`;
+    stage.style.transform = thud ? `translateX(${thud * 9 * turn(since * 10)}px)` : "";
+    [...$("bits").children].forEach((b, i) => {
+      if (!landed) { b.style.opacity = 0; return; }
+      if (i < 10) {
+        const far = clamp(since / .7), side = i % 2 ? -1 : 1;
+        b.style.opacity = .75 * (1 - far);
+        b.style.transform = `translate(calc(-50% + ${side * w * (.17 + (.1 + .045 * (i >> 1)) * far)}px),${-40 - 40 * far}%) scale(${.5 + far})`;
+      } else {
+        const u = clamp(since / (1.2 + .1 * (i * 5 % 8)));
+        b.style.opacity = clamp((1 - u) * 4);
+        b.style.transform = `translate(${w * .5 * Math.sin(i * .82) * u}px,${-w * (1.1 + .32 * (i * 3 % 7)) * u * (1 - u)}px) rotate(${i * 40 + 700 * u}deg)`;
+      }
+    });
+  }
+  stage.onclick = () => {
+    if (grown && !begun) body.animate([{ transform: "none" }, { transform: "translateY(-9%) scale(.97,1.05)" }, { transform: "scale(1.05,.94)" }, { transform: "none" }], 450);
+    if (begun || grown) return;
+    $("tap").hidden = true;
+    stage.classList.add("done");
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return hatched();
+    begun = true;
+    bits();
+    const start = performance.now();
+    requestAnimationFrame(function next(now) {
+      const t = Math.max(now - start, 0) / 1000;
+      frame(t);
+      if (t < 6.2) return requestAnimationFrame(next);
+      body.style.transform = stage.style.transform = ""; $("bits").innerHTML = ""; begun = false;
+    });
   };
-  show();
   const figs = [...Array(14).keys()].map(r => `<i class="fig" style="--r:${r}"></i>`).join("");
   $("strip").innerHTML = figs + figs;
   for (const [id, lang] of [["en", "en"], ["pt", "pt-PT"]]) $(id).onclick = () => { document.documentElement.lang = lang };
