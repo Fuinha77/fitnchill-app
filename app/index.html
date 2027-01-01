@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FitNChill</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1113">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="FitNChill">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1113; color: #f2f5f3; font-family: system-ui, sans-serif; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
+  #shell { position: fixed; inset: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); max-width: 480px; margin: 0 auto; }
+  #shell[hidden] { display: none; }
+  /* Slint writes a size of its own on the canvas. The page decides. */
+  canvas { display: block; width: 100% !important; height: 100% !important; min-width: 0 !important; min-height: 0 !important; max-width: none !important; max-height: none !important; outline: 0; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  #first { position: fixed; inset: 0; display: grid; place-content: center; justify-items: start; gap: 18px; max-width: 420px; margin: 0 auto; padding: 32px; font-size: 18px; line-height: 1.45; background: #0e1113; }
+  #first[hidden], #first [hidden] { display: none; }
+  #first h1, #first p, #first ol { margin: 0; }
+  #first h1 { font-size: 28px; line-height: 1.15; }
+  #first ol { padding-left: 24px; }
+  #first li { padding: 4px 0; }
+  #first button { min-height: 52px; padding: 0 22px; border: 0; border-radius: 12px; background: #262f34; color: inherit; font: 700 17px system-ui, sans-serif; }
+  #note { position: fixed; inset: 0; display: grid; place-content: center; padding: 32px; text-align: center; font-size: 18px; line-height: 1.5; pointer-events: none; }
+  #note[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="shell"><canvas id="canvas"></canvas></div>
+<p id="note" role="status">FitNChill…</p>
+<div id="first" hidden>
+  <div lang="en">
+    <h1>Put FitNChill on your Home Screen first</h1>
+    <ol><li>Tap the Share button in your browser.</li><li>Choose Add to Home Screen.</li><li>Open FitNChill from there.</li></ol>
+  </div>
+  <div lang="pt">
+    <h1>Põe primeiro a FitNChill no ecrã principal</h1>
+    <ol><li>Toca no botão Partilhar do navegador.</li><li>Escolhe Adicionar ao ecrã principal.</li><li>Abre a FitNChill a partir daí.</li></ol>
+  </div>
+  <p lang="en">It opens like an app and keeps your data safer. What you enter here in the browser does not move there by itself.</p>
+  <p lang="pt">Abre como uma app e guarda melhor os teus dados. O que escreveres aqui no navegador não passa para lá sozinho.</p>
+  <button id="stay" type="button"></button>
+</div>
+<script src="page.js?v=1.1.0"></script>
+<script type="module">
+  import start from "./fitnchill_app.js?v=1.1.0";
+  // Slint leaves its start-up with an exception that means nothing is wrong.
+  start({ module_or_path: "./fitnchill_app_bg.wasm?v=1.1.0" }).catch(e => { if (!String(e).includes("control flow")) page.failed(String(e?.stack ?? e)); });
+</script>
+</body>
+</html>

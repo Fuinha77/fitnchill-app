@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FitNChill</title>
-<meta name="description" content="Free Android app that plans your training week and your meals, with a creature that hatches and evolves as you keep going. No account, no ads.">
+<meta name="description" content="Free app for Android, iPhone and the browser that plans your training week and your meals, with a creature that hatches and evolves as you keep going. No account, no ads.">
 <meta property="og:title" content="FitNChill">
 <meta property="og:description" content="Your training week and your meals, planned for you, and a creature that grows with you. Free, no account, no ads.">
 <meta property="og:image" content="https://fuinha77.github.io/fitnchill-app/img/home.png">
@@ -31,6 +31,9 @@ nav button{font:700 15px/1 inherit;font-family:inherit;min-width:48px;min-height
 html[lang=en] #en,html[lang=pt-PT] #pt{background:var(--ink);color:var(--lime)}
 .get{display:inline-flex;flex-direction:column;gap:3px;padding:16px 28px;border-radius:18px;background:var(--ink);color:var(--lime);font-weight:800;font-size:20px;line-height:1.2;text-decoration:none;transition:transform .15s}
 .get small{font-size:14px;font-weight:500;color:#dbe6d2}.get:hover{transform:translateY(-2px)}.get:active{transform:scale(.97)}
+.gets{display:flex;flex-wrap:wrap;gap:12px}.web{background:none;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}.web small{color:#33400f}
+.apple .gets .web{order:-1;background:var(--ink);color:var(--lime);box-shadow:none}.apple .web small{color:#dbe6d2}.apple .gets :not(.web).get{background:none;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}.apple .gets :not(.web).get small{color:#33400f}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);margin-top:44px}.ways>*{display:flex;flex-direction:column;align-items:flex-start;gap:24px}.ways h3{font-size:26px;font-weight:900}.ways ol{margin:0 0 auto;grid-template-columns:1fr;gap:20px;width:100%}.ways ol li{display:grid;grid-template-columns:44px 1fr}.ways ol li::before{font-size:36px;margin:0;grid-row:1/span 2}.ways h4{margin:0;font-size:19px;line-height:1.3}.ways li p{grid-column:2}.apple .ways>:last-child{order:-1}
 .ink .get{background:var(--lime);color:var(--ink)}.ink .get small{color:#33400f}
 :focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px var(--ink)}
 .phone{border:9px solid #05070a;border-radius:42px;overflow:hidden;background:#0e1214;box-shadow:0 0 0 1.5px #3a4347,0 34px 60px -22px #0009;width:min(100%,310px);margin:auto}
@@ -48,7 +51,7 @@ html[lang=en] #en,html[lang=pt-PT] #pt{background:var(--ink);color:var(--lime)}
 /* the creatures */
 .den{background:#1d3329;color:#eef3ef}.den .text>p{color:#cfdcd4}
 .meet{margin:clamp(40px,6vw,72px) 0 18px;font-size:26px;font-weight:900}
-.kinds{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}.kinds>*{padding:6px 6px 12px;border:0;color:inherit;font-family:inherit;border-radius:20px;background:#2a473a;text-align:center;font-weight:700;font-size:15px}.kinds button{cursor:pointer;background:#3c6453}.kinds button[aria-pressed=true]{outline:3px solid var(--lime)}.kinds .who{background:#3c6453;color:#9fbdae}
+.kinds{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}.kinds>*{padding:6px 6px 12px;border:0;color:inherit;font-family:inherit;border-radius:20px;background:#2a473a;text-align:center;font-weight:700;font-size:15px}.kinds button{cursor:pointer;background:#3c6453}.kinds button[aria-pressed=true]{outline:3px solid var(--lime)}
 .kinds img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 .raise{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
 .stage{position:relative;border:0;padding:0;border-radius:36px;background:#2a473a;color:inherit;aspect-ratio:1;width:100%;cursor:pointer;overflow:hidden;font-family:inherit}
@@ -58,6 +61,7 @@ html[lang=en] #en,html[lang=pt-PT] #pt{background:var(--ink);color:var(--lime)}
 .shade{left:50%;top:83.5%;width:44%;height:6%;margin:-3% 0 0 -22%;border-radius:50%;background:#0007}
 .body{left:14%;top:16%;width:72%;height:72%;transform-origin:50% 92%;will-change:transform}.body>*{position:absolute;inset:0;width:100%;height:100%}
 #cracks path{fill:none;stroke:#4a3327;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;opacity:0}
+#holes path{fill:#ffe27a;stroke-width:3}#shards{left:14%;top:16%;width:72%;height:72%;overflow:visible;pointer-events:none}#shards path{opacity:0}
 #bits{inset:0;pointer-events:none}#bits i{position:absolute;left:50%;top:84%}
 .tap{top:20px;left:50%;transform:translateX(-50%);background:#ffcf4a;color:#2a1c00;font-weight:800;font-size:18px;padding:8px 18px;border-radius:99px;white-space:nowrap;z-index:1}
 [hidden]{display:none!important}
@@ -84,10 +88,11 @@ li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;bo
 ol{margin:36px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);counter-reset:n}
 ol li{padding:0;counter-increment:n}ol li::before{content:counter(n);position:static;display:block;background:none;width:auto;height:auto;font:900 64px/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);margin-bottom:12px}
 footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display:grid;gap:12px;width:100%}footer p{max-width:85ch}
-@media(max-width:820px){.two{grid-template-columns:1fr}.top .text{padding-bottom:0}.faq,ol{grid-template-columns:1fr}.flip .phone{order:2}.pair,.hero{max-width:520px;width:100%;margin:auto;height:min(118vw,600px)}.raise{grid-template-columns:1fr}.kinds{grid-template-columns:repeat(3,minmax(0,1fr))}.kinds>:last-child{grid-column:2}}
+@media(max-width:820px){.ways{grid-template-columns:1fr}.two{grid-template-columns:1fr}.top .text{padding-bottom:0}.faq,ol{grid-template-columns:1fr}.flip .phone{order:2}.pair,.hero{max-width:520px;width:100%;margin:auto;height:min(118vw,600px)}.raise{grid-template-columns:1fr}.kinds{grid-template-columns:repeat(3,minmax(0,1fr))}.kinds>:last-child{grid-column:2}}
 @media(max-width:980px){.plan,.plan.meals{grid-template-columns:1fr}.day{display:grid;grid-template-columns:76px 1fr;column-gap:16px;padding:12px 16px}.day>*{grid-column:2}.day .fig{grid-column:1;grid-row:1/span 5;align-self:center;margin:0}.day .gap{display:none}.day.rest{padding:14px 16px}.plan.meals .day{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("apple")</script>
 </head>
 <body>
 <header class="top">
@@ -96,12 +101,12 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
     <div class="text">
       <h1><span class="en">Your training and your meals, planned for you</span><span class="pt">O teu treino e as tuas refeições, planeados para ti</span></h1>
       <p><span class="en">Tell FitNChill your goal, your days and your time. You get a balanced week of workouts and healthy meals with exact amounts, and a creature that hatches, evolves and gets stronger every time you follow through.</span><span class="pt">Diz à FitNChill o teu objetivo, os teus dias e o teu tempo. Recebes uma semana equilibrada de treinos e refeições saudáveis com quantidades certas, e uma criatura que nasce, evolui e fica mais forte sempre que cumpres.</span></p>
-      <a class="get" href="FitNChill-1.0.9.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Free, version</span><span class="pt">Grátis, versão</span> <span class="version">1.0.9</span>, <span class="size">10 MB</span></small></a>
+      <div class="gets"><a class="get" href="FitNChill-1.1.0.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Free, version</span><span class="pt">Grátis, versão</span> <span class="version">1.1.0</span>, <span class="size">10 MB</span></small></a><a class="get web" href="app/"><span class="en">Use it on iPhone</span><span class="pt">Usar no iPhone</span><small><span class="en">Or in any browser, nothing to install</span><span class="pt">Ou em qualquer navegador, sem instalar</span></small></a></div>
       <p style="font-size:16px"><a href="#pets"><span class="en">Or hatch the first one right here</span><span class="pt">Ou choca já aqui o primeiro</span></a></p>
     </div>
     <div class="hero">
       <div class="phone"><img class="en" src="img/home.png" width="800" height="1720" alt="Home screen with your creature, the week, the next workout and today's food"><img class="pt" src="img/home-pt.png" width="800" height="1720" alt="Ecrã inicial com a tua criatura, a semana, o próximo treino e a comida de hoje"></div>
-      <img class="beast" src="pets/panda-0.svg" width="560" height="560" alt="">
+      <img class="beast" src="pets/egg-1.svg" width="560" height="560" alt="">
     </div>
   </div>
 </header>
@@ -111,7 +116,8 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
   <div class="raise">
     <button type="button" class="stage" id="stage" aria-label="Evolve / Evoluir">
       <i class="mat"></i><i class="shade" id="shade"></i><span id="bits"></span>
-      <span class="body" id="body"><img id="beast" src="pets/panda-0.svg" alt="" width="560" height="560"><svg id="cracks" viewBox="0 0 400 400" aria-hidden="true"><path d="M150 130 168 156 156 178 178 204"/><path d="M262 150 240 176 254 202 232 226 244 248"/><path d="M110 236 138 250 150 232 176 256 200 238 224 262 250 244 290 258"/></svg></span>
+      <span class="body" id="body"><img id="beast" src="pets/egg-1.svg" alt="" width="560" height="560"><svg id="cracks" viewBox="0 0 400 400" aria-hidden="true"><g id="holes"></g><path d="M150 130 168 156 156 178 178 204"/><path d="M262 150 240 176 254 202 232 226 244 248"/><path d="M110 236 138 250 150 232 176 256 200 238 224 262 250 244 290 258"/></svg></span>
+      <svg id="shards" viewBox="0 0 400 400" aria-hidden="true"></svg>
       <span class="tap" id="tap"><span class="en">Evolve!</span><span class="pt">Evoluir!</span></span>
     </button>
     <div class="text">
@@ -185,21 +191,28 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
   <h2><span class="en">Free. So what's the catch?</span><span class="pt">Grátis. Onde está o truque?</span></h2>
   <div class="faq">
     <div><h3><span class="en">There isn't one</span><span class="pt">Não há truque</span></h3><p><span class="en">FitNChill is a hobby project, not a business. No ads, no paid version, nothing to buy.</span><span class="pt">A FitNChill é um projeto pessoal, não um negócio. Sem anúncios, sem versão paga, nada para comprar.</span></p></div>
-    <div><h3><span class="en">Your data stays with you</span><span class="pt">Os teus dados ficam contigo</span></h3><p><span class="en">There is no account, and what you type stays on your phone unless you export it yourself. The app goes online only to look for a new version, and you can turn that off.</span><span class="pt">Não há conta, e o que escreves fica no teu telemóvel, a não ser que o exportes tu. A app só usa a internet para procurar uma nova versão, e podes desligar isso.</span></p></div>
-    <div><h3><span class="en">Getting a new phone?</span><span class="pt">Vais mudar de telemóvel?</span></h3><p><span class="en">Export everything to one file, open it on the new phone and carry on where you were.</span><span class="pt">Exporta tudo para um ficheiro, abre-o no telemóvel novo e continua onde estavas.</span></p></div>
+    <div><h3><span class="en">Your data stays with you</span><span class="pt">Os teus dados ficam contigo</span></h3><p><span class="en">There is no account, and what you type stays on your phone, or in your browser, unless you export it yourself. The Android app goes online only to look for a new version, and you can turn that off.</span><span class="pt">Não há conta, e o que escreves fica no teu telemóvel, ou no teu navegador, a não ser que o exportes tu. A app Android só usa a internet para procurar uma nova versão, e podes desligar isso.</span></p></div>
+    <div><h3><span class="en">Getting a new phone?</span><span class="pt">Vais mudar de telemóvel?</span></h3><p><span class="en">Export everything to one file, open it on the new phone and carry on where you were. It also works between Android and iPhone.</span><span class="pt">Exporta tudo para um ficheiro, abre-o no telemóvel novo e continua onde estavas. Também funciona entre Android e iPhone.</span></p></div>
     <div><h3><span class="en">Already have your own workouts?</span><span class="pt">Já tens os teus treinos?</span></h3><p><span class="en">Put them in yourself. The app still suggests weights, adds stretches and adapts your meals.</span><span class="pt">Cria-os tu. A app continua a sugerir pesos, junta alongamentos e adapta as refeições.</span></p></div>
     <div><h3><span class="en">New to training?</span><span class="pt">Estás a começar?</span></h3><p><span class="en">Beginners get simpler exercises, sensible limits and tips for the tricky ones.</span><span class="pt">Quem começa recebe exercícios mais simples, limites sensatos e dicas para os mais difíceis.</span></p></div>
+    <div><h3><span class="en">Vegetarian, vegan, or just picky?</span><span class="pt">Vegetariano, vegano ou esquisito?</span></h3><p><span class="en">Say what you do not eat, down to a single food, and it is never suggested.</span><span class="pt">Diz o que não comes, até um só alimento, e nunca te é sugerido.</span></p></div>
     <div><h3><span class="en">Only want the food?</span><span class="pt">Só queres a alimentação?</span></h3><p><span class="en">Choose food only. The training disappears and your meals stay.</span><span class="pt">Escolhe só alimentação. O treino desaparece e ficam as refeições.</span></p></div>
   </div>
 </div></section>
 <section class="band lime" id="install"><div class="in">
-  <h2><span class="en">Install it in a minute</span><span class="pt">Instala num minuto</span></h2>
-  <ol>
-    <li><h3><span class="en">Download the app</span><span class="pt">Transfere a app</span></h3><p><span class="en">Open this page on your Android phone and tap the button.</span><span class="pt">Abre esta página no teu telemóvel Android e toca no botão.</span></p></li>
-    <li><h3><span class="en">Allow it once</span><span class="pt">Autoriza uma vez</span></h3><p><span class="en">Android asks because the app isn't from the Play Store. Allow your browser to install apps.</span><span class="pt">O Android pergunta porque a app não vem da Play Store. Autoriza o teu navegador a instalar apps.</span></p></li>
-    <li><h3><span class="en">Open it and answer a few questions</span><span class="pt">Abre e responde a umas perguntas</span></h3><p><span class="en">Your plan is ready right away. When there's a new version, the app tells you.</span><span class="pt">O teu plano fica logo pronto. Quando houver uma versão nova, a app avisa-te.</span></p></li>
-  </ol>
-  <p style="margin-top:44px"><a class="get" href="FitNChill-1.0.9.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Android 8 or newer, 64-bit</span><span class="pt">Android 8 ou mais recente, 64 bits</span></small></a></p>
+  <h2><span class="en">Start in a minute</span><span class="pt">Começa num minuto</span></h2>
+  <div class="ways">
+    <div><h3>Android</h3><ol>
+      <li><h4><span class="en">Download the app</span><span class="pt">Transfere a app</span></h4><p><span class="en">Open this page on your phone and tap the button.</span><span class="pt">Abre esta página no telemóvel e toca no botão.</span></p></li>
+      <li><h4><span class="en">Allow it once</span><span class="pt">Autoriza uma vez</span></h4><p><span class="en">Android asks because the app isn't from the Play Store. Allow your browser to install apps.</span><span class="pt">O Android pergunta porque a app não vem da Play Store. Autoriza o teu navegador a instalar apps.</span></p></li>
+      <li><h4><span class="en">Open it and answer a few questions</span><span class="pt">Abre e responde a umas perguntas</span></h4><p><span class="en">Your plan is ready right away. When there's a new version, the app tells you.</span><span class="pt">O teu plano fica logo pronto. Quando houver uma versão nova, a app avisa-te.</span></p></li>
+    </ol><a class="get" href="FitNChill-1.1.0.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Android 8 or newer, 64-bit</span><span class="pt">Android 8 ou mais recente, 64 bits</span></small></a></div>
+    <div><h3><span class="en">iPhone and browser</span><span class="pt">iPhone e navegador</span></h3><ol>
+      <li><h4><span class="en">Open the app</span><span class="pt">Abre a app</span></h4><p><span class="en">Tap the button on your iPhone. On a computer, that is all you need.</span><span class="pt">Toca no botão no teu iPhone. Num computador, não precisas de mais nada.</span></p></li>
+      <li><h4><span class="en">Add it to your Home Screen</span><span class="pt">Junta-a ao ecrã principal</span></h4><p><span class="en">Tap Share, then Add to Home Screen. Do this before you fill anything in, because it keeps its own data.</span><span class="pt">Toca em Partilhar e em Adicionar ao ecrã principal. Faz isto antes de preencheres algo, porque ela guarda os dados à parte.</span></p></li>
+      <li><h4><span class="en">Open it from there</span><span class="pt">Abre-a a partir daí</span></h4><p><span class="en">It is the same app, always up to date, without training reminders.</span><span class="pt">É a mesma app, sempre atualizada, sem lembretes de treino.</span></p></li>
+    </ol><a class="get" href="app/"><span class="en">Open the app</span><span class="pt">Abrir a app</span><small><span class="en">It loads about 4 MB the first time</span><span class="pt">Carrega cerca de 4 MB na primeira vez</span></small></a></div>
+  </div>
 </div></section>
 </main>
 <footer class="band ink"><div class="in">
@@ -247,18 +260,17 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
   $("days").innerHTML = DAYS.map((d, i) => `<button type="button" value="${i}">${T(...d)}</button>`).join("");
   $("places").onclick = e => { const b = e.target.closest("button"); if (b) { place = b.value; draw(); } };
   $("days").onclick = e => { const b = e.target.closest("button"); if (b) { days[b.value] ^= 1; if (!days.some(Boolean)) days[b.value] = 1; draw(); } };
-  // Three eggs to look at; only the first one hatches, once. Who the others are, people find out in the app.
-  $("kinds").innerHTML = ["panda", "bunny", "cat"].map((id, i) => `<button type="button" value="${id}" aria-label="Egg ${i + 1} / Ovo ${i + 1}"><img src="pets/${id}-0.svg" width="100" height="100" alt="" loading="lazy"><span>?</span></button>`).join("")
-    + [1, 2, 3, 4, 5, 6, 7].map(i => `<div class="who"><img src="pets/secret-${i}.png" width="100" height="100" alt="" loading="lazy">?</div>`).join("");
+  // Ten eggs to look at; only the first one hatches, once. Who the others are, people find out in the app.
+  $("kinds").innerHTML = [...Array(10).keys()].map(i => `<button type="button" value="${i + 1}" aria-label="Egg ${i + 1} / Ovo ${i + 1}"><img src="pets/egg-${i + 1}.svg" width="100" height="100" alt="" loading="lazy"><span>?</span></button>`).join("");
   // Three squats, each one stronger, a leap out of sight, and the landing: the same as in the app.
-  const stage = $("stage"), body = $("body"), cracks = [...$("cracks").children], clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), turn = v => Math.sin(v * 2 * Math.PI);
-  const baby = new Image(); baby.src = "pets/panda-1.svg";
-  let begun = false, grown = false, egg = "panda";
+  const stage = $("stage"), body = $("body"), cracks = [...$("cracks").querySelectorAll(":scope>path")], clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), turn = v => Math.sin(v * 2 * Math.PI);
+  const baby = new Image(); baby.src = "pets/first.svg";
+  let begun = false, grown = false, egg = "1";
   const rock = x => x.animate([0, -11, 9, -6, 4, 0].map(d => ({ transform: `rotate(${d}deg)` })), { duration: 800, easing: "ease-in-out" });
   function show(id) {
     egg = id;
-    const first = id === "panda", baby1 = first && grown;
-    $("beast").src = baby1 ? baby.src : `pets/${id}-0.svg`;
+    const first = id === "1", baby1 = first && grown;
+    $("beast").src = baby1 ? baby.src : `pets/egg-${id}.svg`;
     $("cracks").style.display = first && !grown ? "" : "none";
     $("tap").hidden = !first || grown;
     stage.classList.toggle("done", !first || grown);
@@ -272,11 +284,29 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
     if (!b || begun) return;
     show(b.value);
     rock(b.querySelector("img"));
-    if (b.value !== "panda" || !grown) rock(body);
+    if (b.value !== "1" || !grown) rock(body);
     stage.scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
   show(egg);
+  // Parts of the shell: shape, where it is, when it breaks off, and whether it is from the lower half. More with every squat.
+  const shell = [["150 130 168 156 190 160 182 134 164 120", 171, 140, 0.58, 0], ["168 156 156 178 178 204 196 184 190 160", 176, 177, 0.66, 0], ["262 150 240 176 254 202 276 192 280 166", 262, 177, 1.33, 0], ["262 150 240 176 222 156 238 130", 240, 153, 1.40, 0], ["240 176 254 202 232 226 216 200", 236, 201, 1.48, 0], ["138 250 150 232 176 256 168 286 142 282", 155, 262, 2.08, 1], ["224 262 250 244 274 262 262 292 232 296", 248, 272, 2.14, 1], ["200 238 224 262 214 292 186 288 176 256", 200, 268, 2.20, 1], ["110 236 138 250 142 282 112 278", 126, 262, 2.28, 1], ["182 134 190 160 222 156 238 130 210 112", 208, 138, 2.60, 0]];
+  $("holes").innerHTML = shell.map(s => `<path d="M${s[0]}Z"/>`).join("");
+  // What was in the holes flies off, and crumbs with it, most of them with the leap.
+  function shards(t) {
+    [...$("holes").children].forEach((h, i) => h.style.opacity = +(t > shell[i][3]));
+    [...$("shards").children].forEach((e, i) => {
+      const s = shell[i], n = i - shell.length, last = n >= 21, side = Math.sin(n * 2.4);
+      const u = t - (s ? s[3] : n < 5 ? .58 : n < 12 ? 1.33 : n < 21 ? 2.08 : 2.92);
+      e.style.opacity = u > 0 ? clamp((1.2 - u) * 4) : 0;
+      if (u <= 0 || u > 1.2) return;
+      e.setAttribute("transform", s
+        ? `translate(${400 * u * ((s[1] - 200) / 90 + (i % 2 ? -.15 : .15))} ${400 * u * (1.5 * u - 1.1 - .1 * (i * 3 % 5))}) rotate(${(s[1] < 200 ? -1 : 1) * u * (260 + 70 * (i % 4))} ${s[1]} ${s[2]})`
+        : `translate(${200 + 400 * side * (.18 + u * (last ? 1.5 : .9))} ${248 + 400 * (.2 * Math.cos(n * 1.24) + u * (1.5 * u - .7 - (last ? .22 : .12) * (n * 3 % 6)))}) rotate(${n * 50 + u * 500 * Math.sign(side)}) scale(${(last ? 4 : 2) * (1 + .15 * (n % 4))})`);
+    });
+  }
   function bits() {
+    $("shards").innerHTML = shell.map(s => `<path d="M${s[0]}Z" fill="${s[4] ? "#f0803f" : "#fff6e6"}" stroke="#4a3327" stroke-width="2.5" stroke-linejoin="round"/>`).join("")
+      + [...Array(38).keys()].map(i => `<path d="${["M-4-3 4-4 1 4Z", "M-4-1 0-4 4 0-1 4Z", "M-3-4 3-3 4 2-2 3Z"][i % 3]}" fill="${i % 2 ? "#f0803f" : "#fff6e6"}"/>`).join("");
     let html = "";
     for (let i = 0; i < 10; i++) html += `<i style="width:${6 + 1.6 * (i % 4)}%;aspect-ratio:1;border-radius:50%;background:#d9e6dc"></i>`;
     for (let i = 0; i < 26; i++) html += `<i style="width:${i % 3 ? 11 : 7}px;height:${i % 3 ? 9 : 14}px;border-radius:2px;background:${["#ffcf4a", "#b9f24b", "#ff7fb0", "#6fc8ff"][i % 4]}"></i>`;
@@ -284,7 +314,7 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
   }
   function hatched() {
     grown = true;
-    show("panda");
+    show("1");
     const b = $("kinds").querySelector("button");
     b.querySelector("img").src = baby.src;
     b.querySelector("span").innerHTML = T("Red panda", "Panda-vermelho");
@@ -294,12 +324,14 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
     const down = part < .5 ? turn(part) : 0, hop = part >= .5 ? turn(part - .5) : 0, crouch = clamp((t - 2.45) / .45), leap = clamp((t - 2.9) / .3), fall = clamp((t - 3.85) / .25);
     const since = Math.max(t - 4.1, 0), landed = t >= 4.1, thud = landed ? clamp(1 - since / .8) ** 2 : 0;
     cracks.forEach((c, i) => c.style.opacity = +(reps > i + .5));
-    let x = 0, y = 0, sx = 1, sy = 1, near = 1 - .3 * hop;
+    shards(t);
+    let x = 0, y = 0, sx = 1, sy = 1, tilt = 0, near = 1 - .3 * hop;
     if (fall > 0) {
       if (!grown) hatched();
       y = -(1 - fall) * w * 1.1;
       [sx, sy] = landed ? [1 + .26 * thud * Math.cos(since * 5 * Math.PI), 1 - .34 * thud * Math.cos(since * 5 * Math.PI)] : [.9, 1.12];
     } else {
+      tilt = .9 * reps * turn(t * 3.6);
       const size = 1 + .04 * Math.floor(reps), low = leap > 0 ? 1 : crouch;
       if (crouch > 0 && leap === 0) x = 4 * crouch * turn(t * 10);
       y = -hop * w * (.05 + .035 * rep) - leap * leap * w * 1.3;
@@ -307,7 +339,7 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
       sy = size * (1 - .2 * down + .06 * hop - .3 * (leap > 0 ? -.6 : low));
     }
     if (leap > 0 && !landed) near = Math.max(1 - leap, t > 3.3 ? clamp((t - 3.3) / .8, .1) : 0);
-    body.style.transform = `translate(${x}px,${y}px) scale(${sx},${sy})`;
+    body.style.transform = `translate(${x}px,${y}px) rotate(${tilt}deg) scale(${sx},${sy})`;
     $("shade").style.transform = `scale(${near})`;
     stage.style.transform = thud ? `translateX(${thud * 9 * turn(since * 10)}px)` : "";
     [...$("bits").children].forEach((b, i) => {
@@ -324,7 +356,7 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
     });
   }
   stage.onclick = () => {
-    if (egg !== "panda") { rock(body); return; }
+    if (egg !== "1") { rock(body); return; }
     if (grown && !begun) body.animate([{ transform: "none" }, { transform: "translateY(-9%) scale(.97,1.05)" }, { transform: "scale(1.05,.94)" }, { transform: "none" }], 450);
     if (begun || grown) return;
     $("tap").hidden = true;
@@ -337,7 +369,7 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
       const t = Math.max(now - start, 0) / 1000;
       frame(t);
       if (t < 6.2) return requestAnimationFrame(next);
-      body.style.transform = stage.style.transform = ""; $("bits").innerHTML = ""; begun = false;
+      body.style.transform = stage.style.transform = ""; $("bits").innerHTML = $("shards").innerHTML = ""; begun = false;
     });
   };
   const figs = [...Array(14).keys()].map(r => `<i class="fig" style="--r:${r}"></i>`).join("");
