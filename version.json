@@ -1,5 +1,5 @@
 {
-    "version":  "1.2.1",
-    "en":  "The food page has its buttons back above the meals: suggest the meals of today, or say you ate everything. You can remove the meal plan at the bottom of the plan page.",
-    "pt":  "A página da comida volta a ter os botões por cima das refeições: sugerir as refeições de hoje, ou dizer que comeste tudo. Podes tirar o plano de refeições no fundo da página do plano."
+    "version":  "1.3.0",
+    "en":  "Bars for calories, protein, carbs and fat that show how your day and each meal add up. Say your allergies and intolerances, add your own foods, and count macros or measure with your hand. Better portions: every meal gets its protein.",
+    "pt":  "Barras de calorias, proteína, hidratos e gordura que mostram como ficam o teu dia e cada refeição. Diz as tuas alergias e intolerâncias, junta os teus alimentos, e conta os macros ou mede com a mão. Melhores porções: cada refeição tem a sua proteína."
 }
