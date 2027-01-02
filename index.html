@@ -7,7 +7,7 @@
 <meta name="description" content="Free app for Android, iPhone and the browser that plans your training week and your meals, with a creature that hatches and evolves as you keep going. No account, no ads.">
 <meta property="og:title" content="FitNChill">
 <meta property="og:description" content="Your training week and your meals, planned for you, and a creature that grows with you. Free, no account, no ads.">
-<meta property="og:image" content="https://fuinha77.github.io/fitnchill-app/img/home.png">
+<meta property="og:image" content="https://fuinha77.github.io/fitnchill-app/img/home.png?v=1.4.0">
 <meta name="theme-color" content="#b9f24b">
 <link rel="icon" href="img/logo.svg">
 <script>if ((navigator.language || "").toLowerCase().startsWith("pt")) document.documentElement.lang = "pt-PT"</script>
@@ -45,7 +45,7 @@ html[lang=en] #en,html[lang=pt-PT] #pt{background:var(--ink);color:var(--lime)}
 .pair{position:relative;height:clamp(430px,50vw,620px)}
 .pair .phone{position:absolute;width:min(56%,300px)}
 .pair .phone:first-child{left:2%;top:84px;transform:rotate(-7deg)}.pair .phone:last-child{right:2%;top:12px;transform:rotate(5deg)}
-#workout .pair,#foods .pair{height:calc(min(44vw,262px)*2.15 + 110px)}#workout .pair .phone,#foods .pair .phone{width:min(50%,262px)}
+#workout .pair,#foods .pair,#lift .pair{height:calc(min(44vw,262px)*2.15 + 110px)}#workout .pair .phone,#foods .pair .phone,#lift .pair .phone{width:min(50%,262px)}
 .hero{position:relative;height:clamp(440px,50vw,640px)}.hero .phone{position:absolute;right:0;top:12px;width:min(58%,310px);transform:rotate(5deg)}
 .hero .beast{position:absolute;left:-13%;bottom:-3%;width:min(68%,430px);height:auto}
 /* the creatures */
@@ -67,7 +67,7 @@ html[lang=en] #en,html[lang=pt-PT] #pt{background:var(--ink);color:var(--lime)}
 [hidden]{display:none!important}
 .den li::before{background-color:#2a473a}
 /* moving figures, taken from the app */
-.fig{display:block;aspect-ratio:1;background:url(img/moves.png) 0 calc(var(--r)*100%/13)/2400% 1400%;animation:move 1.5s steps(23) infinite alternate}
+.fig{display:block;aspect-ratio:1;background:url(img/moves.png?v=1.4.0) 0 calc(var(--r)*100%/13)/2400% 1400%;animation:move 1.5s steps(23) infinite alternate}
 @keyframes move{to{background-position-x:100%}}
 .strip{background:var(--ink);overflow:hidden;padding:18px 0}.strip div{display:flex;gap:14px;padding-right:0;width:max-content;animation:slide 60s linear infinite}
 .strip .fig{flex:none;width:128px;margin-right:0;background-color:var(--card);border-radius:22px}@keyframes slide{to{transform:translateX(calc(-50% - 7px))}}
@@ -101,11 +101,11 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
     <div class="text">
       <h1><span class="en">Your training and your meals, planned for you</span><span class="pt">O teu treino e as tuas refeições, planeados para ti</span></h1>
       <p><span class="en">Tell FitNChill your goal, your days and your time. You get a balanced week of workouts and healthy meals with exact amounts, and a creature that hatches, evolves and gets stronger every time you follow through.</span><span class="pt">Diz à FitNChill o teu objetivo, os teus dias e o teu tempo. Recebes uma semana equilibrada de treinos e refeições saudáveis com quantidades certas, e uma criatura que nasce, evolui e fica mais forte sempre que cumpres.</span></p>
-      <div class="gets"><a class="get" href="FitNChill-1.3.0.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Free, version</span><span class="pt">Grátis, versão</span> <span class="version">1.3.0</span>, <span class="size">11 MB</span></small></a><a class="get web" href="app/"><span class="en">Use it on iPhone</span><span class="pt">Usar no iPhone</span><small><span class="en">Or in any browser, nothing to install</span><span class="pt">Ou em qualquer navegador, sem instalar</span></small></a></div>
+      <div class="gets"><a class="get" href="FitNChill-1.4.0.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Free, version</span><span class="pt">Grátis, versão</span> <span class="version">1.4.0</span>, <span class="size">11 MB</span></small></a><a class="get web" href="app/"><span class="en">Use it on iPhone</span><span class="pt">Usar no iPhone</span><small><span class="en">Or in any browser, nothing to install</span><span class="pt">Ou em qualquer navegador, sem instalar</span></small></a></div>
       <p style="font-size:16px"><a href="#pets"><span class="en">Or hatch the first one right here</span><span class="pt">Ou choca já aqui o primeiro</span></a></p>
     </div>
     <div class="hero">
-      <div class="phone"><img class="en" src="img/home.png" width="800" height="1720" alt="Home screen with your creature, the week, the next workout and today's food"><img class="pt" src="img/home-pt.png" width="800" height="1720" alt="Ecrã inicial com a tua criatura, a semana, o próximo treino e a comida de hoje"></div>
+      <div class="phone"><img class="en" src="img/home.png?v=1.4.0" width="800" height="1720" alt="Home screen with your creature, the week, the next workout and today's food"><img class="pt" src="img/home-pt.png?v=1.4.0" width="800" height="1720" alt="Ecrã inicial com a tua criatura, a semana, o próximo treino e a comida de hoje"></div>
       <img class="beast" src="pets/egg-1.svg" width="560" height="560" alt="">
     </div>
   </div>
@@ -139,26 +139,36 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
   <p><span class="en">Choose where you train and tap your days. The week rearranges itself so your muscles get their rest.</span><span class="pt">Escolhe onde treinas e toca nos teus dias. A semana reorganiza-se para os teus músculos descansarem.</span></p></div>
   <div class="opts">
     <fieldset><legend><span class="en">Where</span><span class="pt">Onde</span></legend><div id="places"></div></fieldset>
+    <fieldset id="howset"><legend><span class="en">How</span><span class="pt">Como</span></legend><div id="hows"></div></fieldset>
     <fieldset id="dayset"><legend><span class="en">Your days</span><span class="pt">Os teus dias</span></legend><div class="days" id="days"></div></fieldset>
   </div>
   <div class="plan" id="plan" aria-live="polite"></div>
   <p class="hint"><span class="en">An example. The app also looks at your goal, level, age, time and equipment, and gives sets, reps and weights.</span><span class="pt">Um exemplo. A app olha também para o teu objetivo, nível, idade, tempo e equipamento, e dá-te séries, repetições e pesos.</span></p>
 </div></section>
-<section class="band white"><div class="in two">
+<section class="band white" id="lift"><div class="in two">
   <div class="text"><h2><span class="en">Know what to do, and how much to lift</span><span class="pt">Sabe o que fazer e quanto levantar</span></h2>
     <ul>
       <li><b><span class="en">It suggests the weight</span><span class="pt">Sugere o peso</span></b><span class="en">A careful start, then more as you get stronger.</span><span class="pt">Começa com cuidado e aumenta à medida que ficas mais forte.</span></li>
-      <li><b><span class="en">You choose what each day trains</span><span class="pt">Escolhes o que treinas em cada dia</span></b><span class="en">Legs on Wednesday, push on Friday? The app fits the rest of the week around it.</span><span class="pt">Pernas à quarta, empurrar à sexta? A app encaixa o resto da semana à volta.</span></li>
+      <li><b><span class="en">You choose what each day trains</span><span class="pt">Escolhes o que treinas em cada dia</span></b><span class="en">Chest and abs on Monday, legs on Friday? Pick the muscles and the app fits the rest of the week around them. Or train the full body every time.</span><span class="pt">Peito e abdominais à segunda, pernas à sexta? Escolhe os músculos e a app encaixa o resto da semana à volta. Ou treina o corpo inteiro todas as vezes.</span></li>
       <li><b><span class="en">It remembers your machines</span><span class="pt">Lembra-se das tuas máquinas</span></b><span class="en">Seat height, pulley, bench position: saved for next time.</span><span class="pt">Altura do banco, polia, encosto: fica guardado para a próxima.</span></li>
       <li><b><span class="en">No equipment? No problem</span><span class="pt">Sem equipamento? Sem problema</span></b><span class="en">Train with your body weight and a backpack. Too hard, or it doesn't suit you? Swap it for an easier one, or another that trains the same muscle.</span><span class="pt">Treina com o peso do corpo e uma mochila. É difícil ou não dá jeito? Troca por um mais fácil, ou por outro para o mesmo músculo.</span></li>
-      <li><b><span class="en">93 exercises that show you how</span><span class="pt">93 exercícios que te mostram como</span></b><span class="en">Each has a moving figure with the main muscle lit up, so you aren't left guessing in front of a machine.</span><span class="pt">Cada um tem uma figura em movimento com o músculo principal realçado, para não ficares a adivinhar em frente a uma máquina.</span></li>
+      <li><b><span class="en">105 exercises that show you how</span><span class="pt">105 exercícios que te mostram como</span></b><span class="en">Each has a moving figure with the main muscle lit up, so you aren't left guessing in front of a machine.</span><span class="pt">Cada um tem uma figura em movimento com o músculo principal realçado, para não ficares a adivinhar em frente a uma máquina.</span></li>
     </ul></div>
-  <div class="phone"><img class="en" src="img/at-home.png" width="800" height="1720" loading="lazy" alt="A home workout with squats, backpack rows and push-ups"><img class="pt" src="img/at-home-pt.png" width="800" height="1720" loading="lazy" alt="Um treino em casa com agachamentos, remada com mochila e flexões"></div>
+  <div class="pair">
+  <div class="phone"><img class="en" src="img/choose.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="Choosing focused or full body training, and the muscles of each day"><img class="pt" src="img/choose-pt.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="Escolher treino focado ou de corpo inteiro, e os músculos de cada dia"></div>
+  <div class="phone"><img class="en" src="img/at-home.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="A home workout with squats, backpack rows and push-ups"><img class="pt" src="img/at-home-pt.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="Um treino em casa com agachamentos, remada com mochila e flexões"></div>
+  </div>
+</div></section>
+<section class="band lime" id="joker"><div class="in two">
+  <div class="text"><h2><span class="en">Missed a day? Play the Joker</span><span class="pt">Falhaste um dia? Joga o Joker</span></h2>
+    <p><span class="en">Once a week you can play this card on any day that is left. You get one short, light session that reaches all the muscles of your week, also those of the days you missed.</span><span class="pt">Uma vez por semana podes jogar esta carta num dos dias que faltam. Recebes um treino curto e leve que chega a todos os músculos da tua semana, também os dos dias que falhaste.</span></p>
+    <p><span class="en">It has few exercises, and most of them work several muscles at once. Don't feel like it? Leave the card where it is.</span><span class="pt">Tem poucos exercícios, e quase todos trabalham vários músculos ao mesmo tempo. Não te apetece? Deixa a carta onde está.</span></p></div>
+  <div class="phone"><img class="en" src="img/joker.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="The Joker card, with the days it can be played on"><img class="pt" src="img/joker-pt.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="A carta Joker, com os dias em que pode ser jogada"></div>
 </div></section>
 <section class="band ink" id="workout"><div class="in two flip">
   <div class="pair">
-    <div class="phone"><img class="en" src="img/stretch.png" width="800" height="1720" loading="lazy" alt="Five stretches for the muscles of this workout"><img class="pt" src="img/stretch-pt.png" width="800" height="1720" loading="lazy" alt="Cinco alongamentos para os músculos deste treino"></div>
-    <div class="phone"><img class="en" src="img/session.png" width="800" height="1720" loading="lazy" alt="A workout with the rest timer counting down"><img class="pt" src="img/session-pt.png" width="800" height="1720" loading="lazy" alt="Um treino com o descanso a contar"></div>
+    <div class="phone"><img class="en" src="img/stretch.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="Five stretches for the muscles of this workout"><img class="pt" src="img/stretch-pt.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="Cinco alongamentos para os músculos deste treino"></div>
+    <div class="phone"><img class="en" src="img/session.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="A workout with the rest timer counting down"><img class="pt" src="img/session-pt.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="Um treino com o descanso a contar"></div>
   </div>
   <div class="text"><h2><span class="en">With you until the last stretch</span><span class="pt">Contigo até ao último alongamento</span></h2>
     <ul>
@@ -169,8 +179,8 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
 </div></section>
 <section class="band lime"><div class="in two flip">
   <div class="pair">
-  <div class="phone"><img class="en" src="img/shop.png" width="800" height="1720" loading="lazy" alt="A shopping list for the week, sorted by shop"><img class="pt" src="img/shop-pt.png" width="800" height="1720" loading="lazy" alt="Uma lista de compras para a semana, separada por loja"></div>
-  <div class="phone"><img class="en" src="img/food.png" width="800" height="1720" loading="lazy" alt="Today's calories, protein, carbs and fat as bars, with the meals of the day below"><img class="pt" src="img/food-pt.png" width="800" height="1720" loading="lazy" alt="Calorias, proteína, hidratos e gordura de hoje em barras, com as refeições do dia por baixo"></div>
+  <div class="phone"><img class="en" src="img/shop.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="A shopping list for the week, sorted by shop"><img class="pt" src="img/shop-pt.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="Uma lista de compras para a semana, separada por loja"></div>
+  <div class="phone"><img class="en" src="img/food.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="Today's calories, protein, carbs and fat as bars, with the meals of the day below"><img class="pt" src="img/food-pt.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="Calorias, proteína, hidratos e gordura de hoje em barras, com as refeições do dia por baixo"></div>
   </div>
   <div class="text"><h2><span class="en">Meals that follow your training</span><span class="pt">Refeições que acompanham o treino</span></h2>
     <p><span class="en">One tap suggests your whole day with amounts you can use: 2 eggs, 60 g of oats, 1 banana. Every meal gets its share of protein, fruit or vegetables and healthy fat. Swap a food and the rest adjusts, or ask for another meal. Even the olive oil in the pan is counted.</span><span class="pt">Um toque sugere o teu dia inteiro com quantidades práticas: 2 ovos, 60 g de aveia, 1 banana. Cada refeição tem a sua parte de proteína, fruta ou legumes e gordura saudável. Troca um alimento e o resto ajusta-se, ou pede outra refeição. Até o azeite do refogado entra na conta.</span></p>
@@ -186,13 +196,14 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
   <div class="text"><h2><span class="en">Food that fits you</span><span class="pt">Comida à tua medida</span></h2>
     <ul>
       <li><b><span class="en">Allergies and intolerances</span><span class="pt">Alergias e intolerâncias</span></b><span class="en">Gluten, lactose, peanuts, nuts or soy: say it once and those foods stay out of your meals. Gluten-free and lactose-free ones take their place. Any food can still contain traces, so always read the label.</span><span class="pt">Glúten, lactose, amendoim, frutos secos ou soja: diz uma vez e esses alimentos ficam fora das tuas refeições. Entram outros sem glúten e sem lactose. Qualquer alimento pode ainda conter vestígios, por isso lê sempre o rótulo.</span></li>
+      <li><b><span class="en">Mix your vegetables</span><span class="pt">Mistura os teus legumes</span></b><span class="en">Choose up to four and slide to set how much of each: 100 g of carrots and 50 g of spinach, for example. Each one counts with its own calories.</span><span class="pt">Escolhe até quatro e desliza para acertares quanto de cada: 100 g de cenoura e 50 g de espinafres, por exemplo. Cada um conta com as suas calorias.</span></li>
       <li><b><span class="en">Your own foods</span><span class="pt">Os teus alimentos</span></b><span class="en">Add what you like to eat from its label. It joins your meals and the shopping list.</span><span class="pt">Junta o que gostas de comer a partir do rótulo. Entra nas tuas refeições e na lista de compras.</span></li>
       <li><b><span class="en">Rather not count macros?</span><span class="pt">Preferes não contar macros?</span></b><span class="en">Then the amounts come in palms, fists and spoons, with a short guide. No kitchen scale needed.</span><span class="pt">Então as quantidades vêm em palmas da mão, punhos e colheres, com um pequeno guia. Não precisas de balança.</span></li>
       <li><b><span class="en">See where your day ends</span><span class="pt">Vê como acaba o teu dia</span></b><span class="en">Bright green is what you have eaten, dark green is where the rest of your meals bring you. Tap a meal to see its own bars.</span><span class="pt">O verde claro é o que já comeste, o escuro é até onde te levam as outras refeições. Toca numa refeição para veres as barras dela.</span></li>
     </ul></div>
   <div class="pair">
-  <div class="phone"><img class="en" src="img/meal.png" width="800" height="1720" loading="lazy" alt="A lunch with its calories, protein, carbs and fat, and the amount of each food"><img class="pt" src="img/meal-pt.png" width="800" height="1720" loading="lazy" alt="Um almoço com as calorias, proteína, hidratos e gordura, e a quantidade de cada alimento"></div>
-  <div class="phone"><img class="en" src="img/allergies.png" width="800" height="1720" loading="lazy" alt="Choosing diets, allergies and intolerances"><img class="pt" src="img/allergies-pt.png" width="800" height="1720" loading="lazy" alt="Escolher dietas, alergias e intolerâncias"></div>
+  <div class="phone"><img class="en" src="img/mix.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="Carrots and spinach share one portion, with a slider that sets how much of each"><img class="pt" src="img/mix-pt.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="Cenoura e espinafres partilham uma porção, com uma barra para acertar quanto de cada"></div>
+  <div class="phone"><img class="en" src="img/allergies.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="Choosing diets, allergies and intolerances"><img class="pt" src="img/allergies-pt.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="Escolher dietas, alergias e intolerâncias"></div>
   </div>
 </div></section>
 <section class="band ink"><div class="in two">
@@ -204,7 +215,7 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
       <li><b><span class="en">Tap to finish an exercise</span><span class="pt">Toca para concluir um exercício</span></b><span class="en">Hold it to change weight, reps or settings.</span><span class="pt">Mantém premido para mudar peso, repetições ou ajustes.</span></li>
       <li><b><span class="en">Ate everything? One tap</span><span class="pt">Comeste tudo? Um toque</span></b><span class="en">No searching through endless food lists.</span><span class="pt">Sem procurar em listas de alimentos sem fim.</span></li>
     </ul></div>
-  <div class="phone"><img class="en" src="img/progress.png" width="800" height="1720" loading="lazy" alt="The four workouts of one week, with the weights and reps of each exercise"><img class="pt" src="img/progress-pt.png" width="800" height="1720" loading="lazy" alt="Os quatro treinos de uma semana, com os pesos e repetições de cada exercício"></div>
+  <div class="phone"><img class="en" src="img/progress.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="The three workouts of one week, with the weights and reps of each exercise"><img class="pt" src="img/progress-pt.png?v=1.4.0" width="800" height="1720" loading="lazy" alt="Os três treinos de uma semana, com os pesos e repetições de cada exercício"></div>
 </div></section>
 <section class="band white"><div class="in">
   <h2><span class="en">Free. So what's the catch?</span><span class="pt">Grátis. Onde está o truque?</span></h2>
@@ -225,7 +236,7 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
       <li><h4><span class="en">Download the app</span><span class="pt">Transfere a app</span></h4><p><span class="en">Open this page on your phone and tap the button.</span><span class="pt">Abre esta página no telemóvel e toca no botão.</span></p></li>
       <li><h4><span class="en">Allow it once</span><span class="pt">Autoriza uma vez</span></h4><p><span class="en">Android asks because the app isn't from the Play Store. Allow your browser to install apps.</span><span class="pt">O Android pergunta porque a app não vem da Play Store. Autoriza o teu navegador a instalar apps.</span></p></li>
       <li><h4><span class="en">Open it and answer a few questions</span><span class="pt">Abre e responde a umas perguntas</span></h4><p><span class="en">Your plan is ready right away. When there's a new version, the app tells you.</span><span class="pt">O teu plano fica logo pronto. Quando houver uma versão nova, a app avisa-te.</span></p></li>
-    </ol><a class="get" href="FitNChill-1.3.0.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Android 8 or newer, 64-bit</span><span class="pt">Android 8 ou mais recente, 64 bits</span></small></a></div>
+    </ol><a class="get" href="FitNChill-1.4.0.apk" download><span class="en">Download for Android</span><span class="pt">Transferir para Android</span><small><span class="en">Android 8 or newer, 64-bit</span><span class="pt">Android 8 ou mais recente, 64 bits</span></small></a></div>
     <div><h3><span class="en">iPhone and browser</span><span class="pt">iPhone e navegador</span></h3><ol>
       <li><h4><span class="en">Open the app</span><span class="pt">Abre a app</span></h4><p><span class="en">Tap the button on your iPhone. On a computer, that is all you need.</span><span class="pt">Toca no botão no teu iPhone. Num computador, não precisas de mais nada.</span></p></li>
       <li><h4><span class="en">Add it to your Home Screen</span><span class="pt">Junta-a ao ecrã principal</span></h4><p><span class="en">Tap Share, then Add to Home Screen. Do this before you fill anything in, because it keeps its own data.</span><span class="pt">Toca em Partilhar e em Adicionar ao ecrã principal. Faz isto antes de preencheres algo, porque ela guarda os dados à parte.</span></p></li>
@@ -248,12 +259,20 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
   // Muscle a session starts with: names, then its moving figure at the gym and at home.
   const M = { legs: ["legs", "pernas", 6, 1], chest: ["chest", "peito", 7, 0], back: ["back", "costas", 8, 3], hams: ["hamstrings", "posteriores", 10, 4], shoulders: ["shoulders", "ombros", 9, 5], biceps: ["biceps", "bíceps", 11, 12], core: ["core", "abdominais", 13, 13] };
   // Kinds of session: names, what A, B and C start with, carbs compared with the hardest day.
-  const F = { full: ["Full body", "Corpo inteiro", ["legs", "chest", "back"], 94], upper: ["Upper body", "Parte superior", ["chest", "back"], 88], lower: ["Legs & core", "Pernas e abdominais", ["legs", "hams"], 100], push: ["Push", "Empurrar", ["chest", "shoulders"], 86], pull: ["Pull", "Puxar", ["back", "biceps"], 86], easy: ["Easy day", "Dia leve", ["core"], 72] };
-  const MEALS = [[["Breakfast", "Pequeno-almoço"], [["2 eggs", "2 ovos"], ["60 g oats", "60 g aveia"], ["2 kiwis", "2 kiwis"], ["15 g seeds", "15 g sementes"]]], [["Lunch", "Almoço"], [["150 g chicken", "150 g frango"], ["220 g rice, cooked", "220 g arroz cozido"], ["150 g broccoli", "150 g brócolos"], ["10 g olive oil", "10 g azeite"]]], [["Snack", "Lanche"], [["200 g yogurt", "200 g iogurte"], ["1 apple", "1 maçã"], ["15 g walnuts", "15 g nozes"]]], [["Dinner", "Jantar"], [["150 g salmon", "150 g salmão"], ["250 g potatoes", "250 g batata"], ["150 g salad", "150 g salada"], ["10 g olive oil", "10 g azeite"]]]];
-  let place = "gym", days = [1, 0, 1, 0, 1, 0, 0];
+  const F = { chest: ["Chest and triceps", "Peito e tríceps", ["chest"], 86], back: ["Back and biceps", "Costas e bíceps", ["back"], 86], arms: ["Shoulders and arms", "Ombros e braços", ["shoulders"], 84], press: ["Chest, shoulders and triceps", "Peito, ombros e tríceps", ["chest", "shoulders"], 88], row: ["Back, biceps and core", "Costas, bíceps e abdominais", ["back"], 86], legs: ["Legs", "Pernas", ["legs", "hams"], 100], hips: ["Hamstrings, glutes and core", "Isquiotibiais, glúteos e abdominais", ["hams"], 92], full: ["Full body", "Corpo inteiro", ["legs", "chest", "back"], 94], upper: ["Upper body", "Parte superior", ["chest", "back"], 88], lower: ["Legs & core", "Pernas e abdominais", ["legs", "hams"], 100], push: ["Push", "Empurrar", ["chest", "shoulders"], 86], pull: ["Pull", "Puxar", ["back", "biceps"], 86], easy: ["Easy day", "Dia leve", ["core"], 72] };
+  const MEALS = [[["Breakfast", "Pequeno-almoço"], [["2 eggs", "2 ovos"], ["60 g oats", "60 g aveia"], ["2 kiwis", "2 kiwis"], ["15 g seeds", "15 g sementes"]]], [["Lunch", "Almoço"], [["150 g chicken", "150 g frango"], ["220 g rice, cooked", "220 g arroz cozido"], ["100 g carrots, 50 g spinach", "100 g cenoura, 50 g espinafres"], ["10 g olive oil", "10 g azeite"]]], [["Snack", "Lanche"], [["200 g yogurt", "200 g iogurte"], ["1 apple", "1 maçã"], ["15 g walnuts", "15 g nozes"]]], [["Dinner", "Jantar"], [["150 g salmon", "150 g salmão"], ["250 g potatoes", "250 g batata"], ["150 g salad", "150 g salada"], ["10 g olive oil", "10 g azeite"]]]];
+  // The muscles of a focused day, a letter each, to keep two days running from sharing one.
+  const ON = { full: "", upper: "cbsit", lower: "qhgv", chest: "ct", back: "bi", arms: "sit", press: "cst", row: "bi", legs: "qhgv", hips: "hg", easy: "" };
+  const HOWS = [["focused", "Focused on muscles", "Focado em músculos"], ["full", "Full body", "Corpo inteiro"]];
+  let place = "gym", how = "focused", days = [1, 0, 1, 0, 1, 0, 0];
 
   // The same week pattern the app uses.
   function split() {
+    if (how === "focused") {
+      const at = [0, 1, 2, 3, 4, 5, 6].filter(i => days[i]), week = ["", "full", "upper lower", "press row legs", "chest back lower arms", "chest back legs arms hips", "press row legs press row legs", "press row legs press row legs easy"][at.length].split(" ");
+      const bad = w => at.reduce((n, d, i) => { const j = at.indexOf((d + 1) % 7); return n + (j < 0 ? 0 : [...ON[w[i]]].filter(m => ON[w[j]].includes(m)).length); }, 0);
+      return week.map((_, i) => [...week.slice(i), ...week.slice(0, i)]).reduce((a, b) => bad(b) < bad(a) ? b : a);
+    }
     const n = days.filter(Boolean).length, close = days.some((d, i) => d && days[(i + 1) % 7]);
     return ["", "full", close ? "upper lower" : "full full", close ? "push pull lower" : "full full full", "upper lower upper lower", "upper lower push pull lower", "push pull lower push pull lower", "push pull lower push pull lower easy"][n].split(" ");
   }
@@ -261,7 +280,8 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
     for (const b of $("places").children) b.setAttribute("aria-pressed", b.value === place);
     [...$("days").children].forEach((b, i) => b.setAttribute("aria-pressed", !!days[i]));
     const food = place === "food", kinds = split(), seen = {};
-    $("dayset").hidden = food;
+    for (const b of $("hows").children) b.setAttribute("aria-pressed", b.value === how);
+    $("dayset").hidden = $("howset").hidden = food;
     $("plan").className = food ? "plan meals" : "plan";
     if (food) {
       $("plan").innerHTML = MEALS.map(([name, list]) => `<div class="day"><b>${T(...name)}</b>${list.map(x => `<span>${T(...x)}</span>`).join("")}</div>`).join("");
@@ -276,6 +296,8 @@ footer{color:var(--soft);font-size:15px;display:grid;gap:12px}footer .in{display
     }).join("");
   }
   $("places").innerHTML = PLACES.map(([v, en, pt]) => `<button type="button" value="${v}">${T(en, pt)}</button>`).join("");
+  $("hows").innerHTML = HOWS.map(([v, en, pt]) => `<button type="button" value="${v}">${T(en, pt)}</button>`).join("");
+  $("hows").onclick = e => { const b = e.target.closest("button"); if (b) { how = b.value; draw(); } };
   $("days").innerHTML = DAYS.map((d, i) => `<button type="button" value="${i}">${T(...d)}</button>`).join("");
   $("places").onclick = e => { const b = e.target.closest("button"); if (b) { place = b.value; draw(); } };
   $("days").onclick = e => { const b = e.target.closest("button"); if (b) { days[b.value] ^= 1; if (!days.some(Boolean)) days[b.value] = 1; draw(); } };
